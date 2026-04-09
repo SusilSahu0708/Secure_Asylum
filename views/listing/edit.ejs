@@ -1,0 +1,85 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <!-- <br /> -->
+    <h2>Edit Document :</h2>
+    <form
+      action="/listings/<%= data._id %>?_method=patch"
+      method="post"
+      class="mb-3 needs-validation"
+      enctype="multipart/form-data"
+      novalidate
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          name="title"
+          value="<%= data.title %>"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Invalid Title</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">description</label>
+        <textarea name="description" class="form-control" required>
+<%= data.description %></textarea
+        >
+        <div class="invalid-feedback">Invalid Description</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="img">Previous Image</label><br>
+        <img src="<%= originalImageUrl %>" alt="prev_img" class="prev-img"/>
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload New Image</label>
+        <input type="file" name="image" class="form-control" />
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input
+            type="number"
+            name="price"
+            value="<%= data.price %>"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Invalid Price</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">Country</label>
+          <input
+            type="text"
+            name="country"
+            value="<%= data.country %>"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Invalid Country name</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input
+          type="text"
+          name="location"
+          value="<%= data.location %>"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Invalid Location</div>
+      </div>
+
+      <button class="btn btn-dark edit-btn mb-3 mb-3">Submit</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<% layout("/layouts/boilerplate") %>
+
+<h3 class="mb-3 mt-3">All Documents</h3>
+
+<div id="row" >
+  <% listings.forEach((listing) => { %>
+
+  <a href="/listings/<%= listing._id %>" class="flex">
+    <div class="card listing-card" style="width: 21rem">
+      <img
+        src="<%= listing.image.url %>"
+        style="height: 19rem"
+        class="card-img-top"
+        alt="listing_img"
+      />
+      <div class="card-img-overlay"></div>
+      <div class="card-body">
+        <p class="card-text">
+          <b><%= listing.title %></b><br />
+          <b>&#8377; <%= listing.price.toLocaleString("en-IN") %>/Night</b>
+        </p>
+      </div>
+    </div>
+  </a>
+
+  <% }) %>
+</div>
+
+<!-- ------------------------ -->
+<!-- <ul>
+   
+  </ul> -->
+<!--  -->
+<!-- <button><a href="/listing/new">Add New</a></button> -->
+<!--  -->
+<!-- ----------------------------- -->
+<!-- ! -->
+<!--  -->
+<!-- ! -->

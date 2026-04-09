@@ -1,0 +1,129 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-3 mb-3">
+  <div class="col-8 offset-3">
+    <h3 class="mb-3"><%= data.title %></h3>
+  </div>
+  <div class="card listing-card col-6 offset-3">
+    <img
+      src="<%= data.image.url %>"
+      class="card-img-top show-img"
+      alt="doc_img"
+    />
+    <div class="card-body">
+      <b class="owner">Owned by : <%= data.owner.username %></b>
+      <p class="description mt-2"><%= data.description %></p>
+      <p class="price">
+        &#8377; <%= data.price.toLocaleString("en-IN") %>/ Night
+      </p>
+      <b class="location"
+        ><i class="fa-solid fa-location-dot"></i> <%= data.location %>,<span
+          style="font-size: 18px"
+        >
+          <%= data.country %></span
+        ></b
+      ><br />
+      <!-- </p> -->
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-7 btns offset-3">
+      <a href="/listings/<%= data._id %>/edit">
+        <button class="edit btn btn-dark">Edit</button>
+      </a>
+
+      <form action="/listings/<%= data._id %>?_method=delete" method="post">
+        <button class="delete btn btn-dark">Delete</button>
+      </form>
+    </div>
+
+    <div class="col-8 offset-3 mb-3">
+      <hr />
+      <% if(currUser) { %>
+
+      <h4>Leave a Review</h4>
+      <form
+        action="/listings/<%= data._id %>/review"
+        method="post"
+        novalidate
+        class="needs-validation"
+      >
+        <div>
+          <label for="rating" class="form-label">Rating</label>
+        </div>
+        <fieldset class="starability-growRotate">
+          <input
+            type="radio"
+            id="no-rate"
+            class="input-no-rate"
+            name="rating"
+            value="1"
+            checked
+            aria-label="No rating."
+          />
+          <input type="radio" id="first-rate1" name="rating" value="1" />
+          <label for="first-rate1" title="Terrible">1 star</label>
+          <input type="radio" id="first-rate2" name="rating" value="2" />
+          <label for="first-rate2" title="Not good">2 stars</label>
+          <input type="radio" id="first-rate3" name="rating" value="3" />
+          <label for="first-rate3" title="Average">3 stars</label>
+          <input type="radio" id="first-rate4" name="rating" value="4" />
+          <label for="first-rate4" title="Very good">4 stars</label>
+          <input type="radio" id="first-rate5" name="rating" value="5" />
+          <label for="first-rate5" title="Amazing">5 stars</label>
+        </fieldset>
+        <div class="mb-3">
+          <label for="comments" class="form-label">Comments</label>
+          <textarea
+            name="comment"
+            id="comment"
+            cols="30"
+            rows="3"
+            class="form-control"
+            required
+          ></textarea>
+          <div class="invalid-feedback">please take a review!</div>
+        </div>
+        <button class="btn btn-success">Submit</button>
+      </form>
+      <% } %>
+    </div>
+
+    <div class="col-8 offset-3 mb-3">
+      <!-- <hr /> -->
+
+      <% if(data.reviews.length > 0) { %>
+
+      <p><b>Review section</b></p>
+
+      <div class="row">
+        <% data.reviews.forEach((review) => { %>
+        <div class="card col-5 ms-3 mb-3">
+          <div class="card-body">
+            <h5 class="card-title">@<%= review.author.username %></h5>
+            <p
+              class="starability-result"
+              data-rating="<%= review.rating %>"
+            ></p>
+            <p class="card-text"><%= review.comment %></p>
+          </div>
+          <form
+            action="/listings/<%= data._id %>/review/<%= review._id %>?_method=delete"
+            method="post"
+            class="mb-3 mt-2"
+          >
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </div>
+
+        <% }) %>
+      </div>
+      <% } %>
+    </div>
+    <div class="col-8 offset-3 mb-3">
+      <hr />
+      <div id="map"></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row mt-3">
+  <div class="col-7 offset-3">
+    <h3 class="mb-3">Sign Up</h3>
+    <form action="/signup" method="post" novalidate class="needs-validation">
+      <div class="row">
+        <div class="mb-3 col-6">
+          <label for="username" class="form-label">Enter Name</label>
+          <input
+            type="text"
+            name="username"
+            class="form-control"
+            placeholder="Enter name"
+            required
+          />
+        <div class="invalid-feedback">Invalid Name</div>
+
+        </div>
+        <div class="mb-3 col-6">
+          <label for="password" class="form-label">Enter Password</label>
+          <input
+            type="password"
+            class="form-control"
+            name="password"
+            placeholder="enter password"
+            required
+          />
+        <div class="invalid-feedback">Invalid Password</div>
+
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Enter e-Mail</label>
+        <input
+          type="email"
+          name="email"
+          class="form-control"
+          placeholder="enter E-mail"
+          required
+        />
+        <div class="invalid-feedback">Invalid e-mail</div>
+
+      </div>
+
+      <button class="btn btn-success mt-3">Sign Up</button>
+    </form>
+  </div>
+</div>
