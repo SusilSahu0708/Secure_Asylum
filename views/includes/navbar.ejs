@@ -1,28 +1,69 @@
-<nav class="navbar navbar-expand-md sticky-top bg-body-light border-bottom">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i></a>
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarNavAltMarkup"
-    >
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/listings">All Listings</a>
-        <a class="nav-link" href="/listings/new">Add new Listing</a>
-      </div>
-      <div class="navbar-nav ms-auto">
-        <% if(!currUser) { %>
-        <a class="nav-link" href="/signup">SignUp</a>
-        <a class="nav-link" href="/login">Login</a>
-        <% } %> <% if(currUser) { %>
-        <a class="nav-link" href="/logout">Logout</a>
-        <% } %>
-      </div>
+<nav class="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--bg-secondary)]">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+
+        <!-- Brand -->
+        <a href="/" class="flex items-center gap-2 group">
+            <i class="fa-regular fa-compass text-[var(--accent)] text-2xl transition-transform duration-300 group-hover:rotate-45"></i>
+            <span class="text-xl font-bold tracking-widest text-[var(--text-primary)] uppercase">
+        Wander<span class="text-[var(--accent)]">lust</span>
+      </span>
+        </a>
+
+        <!-- Hamburger (mobile) -->
+        <button
+                id="nav-toggle"
+                class="md:hidden flex flex-col gap-1.5 p-2 rounded-md hover:bg-[var(--bg-elevated)] transition"
+                aria-label="Toggle menu"
+        >
+            <span class="block w-6 h-0.5 bg-[var(--text-primary)] transition-all duration-300"></span>
+            <span class="block w-6 h-0.5 bg-[var(--text-primary)] transition-all duration-300"></span>
+            <span class="block w-6 h-0.5 bg-[var(--text-primary)] transition-all duration-300"></span>
+        </button>
+
+        <!-- Nav Links -->
+        <div
+                id="nav-menu"
+                class="hidden md:flex flex-col md:flex-row absolute md:static top-16 left-0 w-full md:w-auto bg-[var(--bg-secondary)] md:bg-transparent border-b md:border-0 border-[var(--border)] md:items-center md:gap-1 px-6 md:px-0 pb-4 md:pb-0 z-40"
+        >
+            <!-- Left links -->
+            <div class="flex flex-col md:flex-row md:items-center gap-1">
+                <a href="/" class="nav-item">
+                    <i class="fa-solid fa-house text-xs"></i> Home
+                </a>
+                <a href="/listings" class="nav-item">
+                    <i class="fa-solid fa-layer-group text-xs"></i> Listings
+                </a>
+                <a href="/listings/new" class="nav-item">
+                    <i class="fa-solid fa-plus text-xs"></i> Add Listing
+                </a>
+                <a href="/about" class="nav-item">
+                    <i class="fa-solid fa-circle-info text-xs"></i> About
+                </a>
+                <a href="/contact" class="nav-item">
+                    <i class="fa-solid fa-envelope text-xs"></i> Contact
+                </a>
+            </div>
+
+            <!-- Right links -->
+            <div class="flex flex-col md:flex-row md:items-center gap-2 mt-3 md:mt-0 md:ml-8">
+                <% if(!currUser) { %>
+                    <a href="/signup" class="nav-item-outline">
+                        <i class="fa-solid fa-user-plus text-xs"></i> Sign Up
+                    </a>
+                    <a href="/login" class="nav-item-filled">
+                        <i class="fa-solid fa-right-to-bracket text-xs"></i> Login
+                    </a>
+                <% } %>
+                <% if(currUser) { %>
+                    <span class="text-sm text-[var(--text-secondary)] hidden md:block">
+            👋 <%= currUser.username %>
+          </span>
+                    <a href="/logout" class="nav-item-outline">
+                        <i class="fa-solid fa-right-from-bracket text-xs"></i> Logout
+                    </a>
+                <% } %>
+            </div>
+        </div>
+
     </div>
-  </div>
 </nav>

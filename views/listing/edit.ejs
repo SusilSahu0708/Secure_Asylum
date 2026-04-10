@@ -1,85 +1,170 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row mt-3">
-  <div class="col-8 offset-2">
-    <!-- <br /> -->
-    <h2>Edit Document :</h2>
-    <form
-      action="/listings/<%= data._id %>?_method=patch"
-      method="post"
-      class="mb-3 needs-validation"
-      enctype="multipart/form-data"
-      novalidate
-    >
-      <div class="mb-3">
-        <label for="title" class="form-label">Title</label>
-        <input
-          type="text"
-          name="title"
-          value="<%= data.title %>"
-          class="form-control"
-          required
-        />
-        <div class="invalid-feedback">Invalid Title</div>
-      </div>
+<div class="min-h-[80vh] flex items-start justify-center px-4 py-10">
+    <div class="w-full max-w-2xl">
 
-      <div class="mb-3">
-        <label for="description" class="form-label">description</label>
-        <textarea name="description" class="form-control" required>
-<%= data.description %></textarea
-        >
-        <div class="invalid-feedback">Invalid Description</div>
-      </div>
+        <!-- Card -->
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 shadow-2xl">
 
-      <div class="mb-3">
-        <label for="img">Previous Image</label><br>
-        <img src="<%= originalImageUrl %>" alt="prev_img" class="prev-img"/>
-      </div>
+            <!-- Header -->
+            <div class="mb-8">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4">
+                    <i class="fa-solid fa-pen text-[var(--accent)] text-lg"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-[var(--text-primary)] tracking-tight">Edit Listing</h2>
+                <p class="text-sm text-[var(--text-muted)] mt-1">Update your property details on Wanderlust</p>
+            </div>
 
-      <div class="mb-3">
-        <label for="image" class="form-label">Upload New Image</label>
-        <input type="file" name="image" class="form-control" />
-      </div>
+            <!-- Form -->
+            <form
+                    action="/listings/<%= data._id %>?_method=patch"
+                    method="post"
+                    class="needs-validation flex flex-col gap-6"
+                    enctype="multipart/form-data"
+                    novalidate
+            >
 
-      <div class="row">
-        <div class="mb-3 col-md-4">
-          <label for="price" class="form-label">Price</label>
-          <input
-            type="number"
-            name="price"
-            value="<%= data.price %>"
-            class="form-control"
-            required
-          />
-          <div class="invalid-feedback">Invalid Price</div>
+                <!-- Title -->
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-medium text-[var(--text-secondary)]">Title</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-heading absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                        <input
+                                type="text"
+                                name="title"
+                                value="<%= data.title %>"
+                                placeholder="e.g. Cozy mountain cabin"
+                                required
+                                class="auth-input"
+                        />
+                    </div>
+                    <span class="text-xs text-red-400 hidden">Please enter a title</span>
+                </div>
+
+                <!-- Description -->
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-medium text-[var(--text-secondary)]">Description</label>
+                    <textarea
+                            name="description"
+                            placeholder="Describe your place..."
+                            required
+                            rows="4"
+                            class="auth-input resize-none"
+                    ><%= data.description %></textarea>
+                    <span class="text-xs text-red-400 hidden">Please enter a description</span>
+                </div>
+
+                <!-- Previous Image -->
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-[var(--text-secondary)]">Current Image</label>
+                    <div class="relative w-fit">
+                        <img
+                                src="<%= originalImageUrl %>"
+                                alt="Current listing image"
+                                class="h-36 w-64 object-cover rounded-xl border border-[var(--border)]"
+                        />
+                        <span class="absolute bottom-2 left-2 text-xs bg-black/60 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">
+              Current
+            </span>
+                    </div>
+                </div>
+
+                <!-- Upload New Image -->
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-medium text-[var(--text-secondary)]">Upload New Image <span class="text-[var(--text-muted)]">(optional)</span></label>
+                    <label for="image" class="upload-box" id="upload-label">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-[var(--accent)]"></i>
+                        <span class="text-sm text-[var(--text-secondary)]">Click to replace image</span>
+                        <span class="text-xs text-[var(--text-muted)]" id="file-name">JPG, PNG, WEBP supported</span>
+                        <input
+                                type="file"
+                                name="image"
+                                id="image"
+                                accept="image/*"
+                                class="hidden"
+                        />
+                    </label>
+                </div>
+
+                <!-- Price & Country -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <!-- Price -->
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-sm font-medium text-[var(--text-secondary)]">Price per Night</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm font-medium">&#8377;</span>
+                            <input
+                                    type="number"
+                                    name="price"
+                                    value="<%= data.price %>"
+                                    placeholder="0"
+                                    required
+                                    class="auth-input pl-7"
+                            />
+                        </div>
+                        <span class="text-xs text-red-400 hidden">Please enter a valid price</span>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-sm font-medium text-[var(--text-secondary)]">Country</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-earth-asia absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                            <input
+                                    type="text"
+                                    name="country"
+                                    value="<%= data.country %>"
+                                    placeholder="e.g. India"
+                                    required
+                                    class="auth-input"
+                            />
+                        </div>
+                        <span class="text-xs text-red-400 hidden">Please enter a country</span>
+                    </div>
+
+                </div>
+
+                <!-- Location -->
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-medium text-[var(--text-secondary)]">Location</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-location-dot absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                        <input
+                                type="text"
+                                name="location"
+                                value="<%= data.location %>"
+                                placeholder="e.g. Manali, Himachal Pradesh"
+                                required
+                                class="auth-input"
+                        />
+                    </div>
+                    <span class="text-xs text-red-400 hidden">Please enter a location</span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex items-center gap-4 pt-2">
+                    <button type="submit" class="auth-btn">
+                        <i class="fa-solid fa-floppy-disk text-xs"></i>
+                        Save Changes
+                    </button>
+                    <a href="/listings/<%= data._id %>" class="text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] transition">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
         </div>
-
-        <div class="mb-3 col-md-8">
-          <label for="country" class="form-label">Country</label>
-          <input
-            type="text"
-            name="country"
-            value="<%= data.country %>"
-            class="form-control"
-            required
-          />
-          <div class="invalid-feedback">Invalid Country name</div>
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <label for="location" class="form-label">Location</label>
-        <input
-          type="text"
-          name="location"
-          value="<%= data.location %>"
-          class="form-control"
-          required
-        />
-        <div class="invalid-feedback">Invalid Location</div>
-      </div>
-
-      <button class="btn btn-dark edit-btn mb-3 mb-3">Submit</button>
-    </form>
-  </div>
+    </div>
 </div>
+
+<script>
+    const imageInput = document.getElementById("image");
+    const fileName = document.getElementById("file-name");
+    imageInput.addEventListener("change", () => {
+        if (imageInput.files.length > 0) {
+            fileName.textContent = imageInput.files[0].name;
+            fileName.classList.add("text-green-400");
+        }
+    });
+</script>

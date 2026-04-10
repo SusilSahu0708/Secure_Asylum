@@ -1,84 +1,153 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row mt-3">
-  <div class="col-8 offset-2">
-    <!-- <br> -->
-    <h2>Create new Document</h2>
-    <form
-      action="/listings"
-      method="post"
-      novalidate
-      class="needs-validation"
-      enctype="multipart/form-data"
-    >
-      <div class="mb-3">
-        <label for="title" class="form-label">Title</label>
-        <input
-          type="text"
-          name="title"
-          placeholder="title"
-          class="form-control"
-          required
-        />
-        <div class="invalid-feedback">Invalid Title</div>
-      </div>
+<div class="min-h-[80vh] flex items-start justify-center px-4 py-10">
+    <div class="w-full max-w-2xl">
 
-      <div class="mb-3">
-        <label for="description" class="form-label">Description</label>
-        <textarea
-          name="description"
-          placeholder="description"
-          class="form-control"
-          required
-        ></textarea>
-        <div class="invalid-feedback">Invalid Description</div>
-      </div>
+        <!-- Card -->
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 shadow-2xl">
 
-      <div class="mb-3">
-        <label for="image" class="form-label">Upload Image</label>
-        <input type="file" name="image" class="form-control" required />
-      </div>
+            <!-- Header -->
+            <div class="mb-8">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4">
+                    <i class="fa-solid fa-plus text-[var(--accent)] text-lg"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-[var(--text-primary)] tracking-tight">Create a Listing</h2>
+                <p class="text-sm text-[var(--text-muted)] mt-1">Fill in the details to list your property on Wanderlust</p>
+            </div>
 
-      <div class="row">
-        <div class="mb-3 col-md-4">
-          <label for="price" class="form-label">Price</label>
-          <input
-            type="text"
-            name="price"
-            placeholder="price"
-            class="form-control"
-            required
-          />
-          <div class="invalid-feedback">Invalid Price</div>
+            <!-- Form -->
+            <form
+                    action="/listings"
+                    method="post"
+                    novalidate
+                    class="needs-validation flex flex-col gap-6"
+                    enctype="multipart/form-data"
+            >
+
+                <!-- Title -->
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-medium text-[var(--text-secondary)]">Title</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-heading absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                        <input
+                                type="text"
+                                name="title"
+                                placeholder="e.g. Cozy mountain cabin"
+                                required
+                                class="auth-input"
+                        />
+                    </div>
+                    <span class="text-xs text-red-400 hidden">Please enter a title</span>
+                </div>
+
+                <!-- Description -->
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-medium text-[var(--text-secondary)]">Description</label>
+                    <textarea
+                            name="description"
+                            placeholder="Describe your place — amenities, vibe, nearby attractions..."
+                            required
+                            rows="4"
+                            class="auth-input resize-none"
+                    ></textarea>
+                    <span class="text-xs text-red-400 hidden">Please enter a description</span>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-medium text-[var(--text-secondary)]">Property Image</label>
+                    <label for="image" class="upload-box" id="upload-label">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-[var(--accent)]"></i>
+                        <span class="text-sm text-[var(--text-secondary)]">Click to upload an image</span>
+                        <span class="text-xs text-[var(--text-muted)]" id="file-name">JPG, PNG, WEBP supported</span>
+                        <input
+                                type="file"
+                                name="image"
+                                id="image"
+                                accept="image/*"
+                                required
+                                class="hidden"
+                        />
+                    </label>
+                </div>
+
+                <!-- Price & Country -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <!-- Price -->
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-sm font-medium text-[var(--text-secondary)]">Price per Night</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm font-medium">&#8377;</span>
+                            <input
+                                    type="number"
+                                    name="price"
+                                    placeholder="0"
+                                    required
+                                    class="auth-input pl-7"
+                            />
+                        </div>
+                        <span class="text-xs text-red-400 hidden">Please enter a valid price</span>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-sm font-medium text-[var(--text-secondary)]">Country</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-earth-asia absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                            <input
+                                    type="text"
+                                    name="country"
+                                    placeholder="e.g. India"
+                                    required
+                                    class="auth-input"
+                            />
+                        </div>
+                        <span class="text-xs text-red-400 hidden">Please enter a country</span>
+                    </div>
+
+                </div>
+
+                <!-- Location -->
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-medium text-[var(--text-secondary)]">Location</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-location-dot absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                        <input
+                                type="text"
+                                name="location"
+                                placeholder="e.g. Manali, Himachal Pradesh"
+                                required
+                                class="auth-input"
+                        />
+                    </div>
+                    <span class="text-xs text-red-400 hidden">Please enter a location</span>
+                </div>
+
+                <!-- Submit -->
+                <div class="flex items-center gap-4 pt-2">
+                    <button type="submit" class="auth-btn">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        Create Listing
+                    </button>
+                    <a href="/listings" class="text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] transition">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
         </div>
-
-        <div class="mb-3 col-md-8">
-          <label for="country" class="form-label">Country</label>
-          <input
-            type="text"
-            name="country"
-            placeholder="country"
-            class="form-control"
-            required
-          />
-          <div class="invalid-feedback">Invalid Country name</div>
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <label for="Location" class="form-label">Location</label>
-        <input
-          type="text"
-          name="location"
-          placeholder="location"
-          class="form-control"
-          required
-        />
-        <div class="invalid-feedback">Invalid Location</div>
-      </div>
-
-      <button class="btn btn-dark add-btn">Submit</button>
-      <br /><br /><br />
-    </form>
-  </div>
+    </div>
 </div>
+
+<script>
+    // Show selected filename in upload box
+    const imageInput = document.getElementById("image");
+    const fileName = document.getElementById("file-name");
+    imageInput.addEventListener("change", () => {
+        if (imageInput.files.length > 0) {
+            fileName.textContent = imageInput.files[0].name;
+            fileName.classList.add("text-[var(--accent)]");
+        }
+    });
+</script>

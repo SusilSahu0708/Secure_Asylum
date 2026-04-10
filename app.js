@@ -25,6 +25,7 @@ const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
+const contactRoute = require("./routes/contact.js");
 
 app.engine("ejs", ejsMate);
 
@@ -63,12 +64,6 @@ const sessionOptions = {
     httpOnly: true,
   },
 };
-
-// ! Home route :
-app.get("/", (req, res) => {
-  res.send("Home");
-});
-
 app.use(session(sessionOptions));
 app.use(flash());
 
@@ -97,9 +92,17 @@ app.use((req, res, next) => {
 //   res.send(newUser);
 // });
 
+app.get("/", (req, res) => {
+    res.render("./listing/home.ejs");
+})
 app.use("/listings", listingRoute);
 app.use("/listings/:id/review", reviewRoute);
 app.use("/", userRoute);
+app.use("/", contactRoute);
+
+app.get("/about", (req, res) => {          // ← correct path
+    res.render("./listing/about.ejs");
+});
 
 // ! ERROR HANDLING...
 

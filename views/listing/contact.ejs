@@ -1,0 +1,160 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="min-h-[80vh] flex items-start justify-center px-4 py-14">
+    <div class="w-full max-w-5xl">
+
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4">
+                <i class="fa-solid fa-envelope text-[var(--accent)] text-xl"></i>
+            </div>
+            <h1 class="text-4xl font-bold text-[var(--text-primary)] tracking-tight">Get in Touch</h1>
+            <p class="text-[var(--text-muted)] mt-2 text-sm max-w-md mx-auto">
+                Have a question, feedback, or just want to say hello? We'd love to hear from you.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Left: Contact Info -->
+            <div class="flex flex-col gap-5">
+
+                <div class="contact-info-card">
+                    <div class="contact-info-icon">
+                        <i class="fa-solid fa-location-dot text-[var(--accent)]"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-[var(--text-muted)] mb-0.5">Address</p>
+                        <p class="text-sm font-medium text-[var(--text-primary)]">Bhubaneswar, Odisha</p>
+                        <p class="text-xs text-[var(--text-muted)]">India, 751001</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-info-icon">
+                        <i class="fa-solid fa-envelope text-[var(--accent)]"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-[var(--text-muted)] mb-0.5">Email</p>
+                        <a href="mailto:hello@wanderlust.com" class="text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition">
+                            hello@wanderlust.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-info-icon">
+                        <i class="fa-solid fa-phone text-[var(--accent)]"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-[var(--text-muted)] mb-0.5">Phone</p>
+                        <a href="tel:+911234567890" class="text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent)] transition">
+                            +91 12345 67890
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-info-icon">
+                        <i class="fa-solid fa-clock text-[var(--accent)]"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-[var(--text-muted)] mb-0.5">Support Hours</p>
+                        <p class="text-sm font-medium text-[var(--text-primary)]">Mon – Fri, 9am – 6pm</p>
+                        <p class="text-xs text-[var(--text-muted)]">IST (UTC +5:30)</p>
+                    </div>
+                </div>
+
+                <!-- Social -->
+                <div class="flex gap-3 mt-2">
+                    <a href="" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+
+            </div>
+
+            <!-- Right: Contact Form -->
+            <div class="md:col-span-2">
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8">
+
+                    <form action="/contact" method="post" novalidate class="needs-validation flex flex-col gap-5">
+
+                        <!-- Name & Email -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-sm font-medium text-[var(--text-secondary)]">Full Name</label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                                    <input
+                                            type="text"
+                                            name="name"
+                                            placeholder="Your name"
+                                            required
+                                            class="auth-input"
+                                    />
+                                </div>
+                                <span class="text-xs text-red-400 hidden">Please enter your name</span>
+                            </div>
+
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-sm font-medium text-[var(--text-secondary)]">Email Address</label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                                    <input
+                                            type="email"
+                                            name="email"
+                                            placeholder="you@example.com"
+                                            required
+                                            class="auth-input"
+                                    />
+                                </div>
+                                <span class="text-xs text-red-400 hidden">Please enter a valid email</span>
+                            </div>
+
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-sm font-medium text-[var(--text-secondary)]">Subject</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-tag absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                                <input
+                                        type="text"
+                                        name="subject"
+                                        placeholder="What's this about?"
+                                        required
+                                        class="auth-input"
+                                />
+                            </div>
+                            <span class="text-xs text-red-400 hidden">Please enter a subject</span>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-sm font-medium text-[var(--text-secondary)]">Message</label>
+                            <textarea
+                                    name="message"
+                                    rows="5"
+                                    placeholder="Tell us what's on your mind..."
+                                    required
+                                    class="auth-input resize-none"
+                            ></textarea>
+                            <span class="text-xs text-red-400 hidden">Please enter a message</span>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit" class="auth-btn">
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                            Send Message
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

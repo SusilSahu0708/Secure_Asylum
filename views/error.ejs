@@ -1,7 +1,35 @@
 <% layout("/layouts/boilerplate.ejs") %>
 
-<div class="row mt-4">
-  <div class="alert alert-danger col-6 offset-3" role="alert">
-    <p><%= message %></p>
-  </div>
+<div class="min-h-[70vh] flex items-center justify-center px-4">
+    <div class="w-full max-w-md text-center">
+
+        <!-- Icon -->
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-900/30 border border-red-800 mb-6">
+            <i class="fa-solid fa-triangle-exclamation text-red-400 text-3xl"></i>
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-4xl font-bold text-[var(--text-primary)] mb-2">Oops!</h1>
+        <p class="text-[var(--text-muted)] text-sm mb-6">Something went wrong. Here's what we know:</p>
+
+        <!-- Error Message -->
+        <div class="bg-red-900/20 border border-red-800 rounded-2xl px-6 py-4 mb-8">
+            <p class="text-red-300 text-sm font-medium"><%= message %></p>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center justify-center gap-4">
+            <a href="/"
+               class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition duration-200 hover:-translate-y-0.5">
+                <i class="fa-solid fa-house text-xs"></i>
+                Go Home
+            </a>
+            <button onclick="history.back()"
+                    class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] transition duration-200">
+                <i class="fa-solid fa-arrow-left text-xs"></i>
+                Go Back
+            </button>
+        </div>
+
+    </div>
 </div>
