@@ -1,14 +1,79 @@
-<footer>
-  <div class="f-info">
-    <div class="f-social-links">
-      <i class="fa-brands fa-square-facebook"></i>
-      <i class="fa-brands fa-square-instagram"></i>
-      <i class="fa-brands fa-square-linkedin"></i>
+<footer class="mt-auto border-t border-[var(--border)] bg-[var(--bg-secondary)]">
+    <div class="mx-auto max-w-7xl px-6 py-12">
+
+        <!-- Top Section -->
+        <div class="flex flex-col md:flex-row justify-between gap-10 pb-10 border-b border-[var(--border)]">
+
+            <!-- Brand -->
+            <div class="flex flex-col gap-3 max-w-xs">
+                <a href="/" class="flex items-center gap-2 group w-fit">
+                    <i class="fa-regular fa-compass text-[var(--accent)] text-2xl transition-transform duration-300 group-hover:rotate-45"></i>
+                    <span class="text-xl font-bold tracking-widest uppercase text-[var(--text-primary)]">
+            Wander<span class="text-[var(--accent)]">lust</span>
+          </span>
+                </a>
+                <p class="text-sm text-[var(--text-muted)] leading-relaxed">
+                    Discover unique stays and unforgettable experiences around the world. Your next adventure starts here.
+                </p>
+            </div>
+
+            <!-- Links Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-sm">
+
+                <!-- Explore -->
+                <div class="flex flex-col gap-3">
+                    <h4 class="font-semibold text-[var(--text-primary)] uppercase tracking-wider text-xs">Explore</h4>
+                    <a href="/listings" class="footer-link">All Listings</a>
+                    <a href="/listings/new" class="footer-link">Add a Listing</a>
+                    <a href="/about" class="footer-link">About Us</a>
+                    <a href="/contact" class="footer-link">Contact</a>
+                </div>
+
+                <!-- Support -->
+                <div class="flex flex-col gap-3">
+                    <h4 class="font-semibold text-[var(--text-primary)] uppercase tracking-wider text-xs">Support</h4>
+                    <a href="" class="footer-link">Help Center</a>
+                    <a href="" class="footer-link">Cancellation</a>
+                    <a href="" class="footer-link">Safety Info</a>
+                    <a href="" class="footer-link">Accessibility</a>
+                </div>
+
+                <!-- Legal -->
+                <div class="flex flex-col gap-3">
+                    <h4 class="font-semibold text-[var(--text-primary)] uppercase tracking-wider text-xs">Legal</h4>
+                    <a href="" class="footer-link">Privacy Policy</a>
+                    <a href="" class="footer-link">Terms of Service</a>
+                    <a href="" class="footer-link">Cookie Policy</a>
+                    <a href="" class="footer-link">Sitemap</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-6">
+
+            <!-- Copyright -->
+            <p class="text-xs text-[var(--text-muted)]">
+                &copy; <%= new Date().getFullYear() %> Wanderlust Private Limited. All rights reserved.
+            </p>
+
+            <!-- Social Icons -->
+            <div class="flex items-center gap-4">
+                <a href="" class="social-icon" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="" class="social-icon" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="" class="social-icon" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="" class="social-icon" aria-label="Twitter/X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+
+        </div>
     </div>
-    <div class="terms">&copy; Air-bnb Private limited</div>
-    <div class="privacy">
-      <a href="">Privacy</a>
-      <a href="">Terms</a>
-    </div>
-  </div>
 </footer>

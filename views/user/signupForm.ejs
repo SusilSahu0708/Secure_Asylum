@@ -1,48 +1,133 @@
 <% layout("/layouts/boilerplate") %>
-<div class="row mt-3">
-  <div class="col-7 offset-3">
-    <h3 class="mb-3">Sign Up</h3>
-    <form action="/signup" method="post" novalidate class="needs-validation">
-      <div class="row">
-        <div class="mb-3 col-6">
-          <label for="username" class="form-label">Enter Name</label>
-          <input
-            type="text"
-            name="username"
-            class="form-control"
-            placeholder="Enter name"
-            required
-          />
-        <div class="invalid-feedback">Invalid Name</div>
+
+<div class="min-h-[80vh] py-5 flex items-center justify-center px-4">
+    <div class="w-full max-w-md">
+
+        <!-- Card -->
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 shadow-2xl">
+
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4">
+                    <i class="fa-solid fa-user-plus text-[var(--accent)] text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-[var(--text-primary)] tracking-tight">Create an account</h2>
+                <p class="text-sm text-[var(--text-muted)] mt-1">Join Wanderlust and start exploring</p>
+            </div>
+
+            <!-- Form -->
+            <form action="/signup" method="post" novalidate class="needs-validation flex flex-col gap-5">
+
+                <!-- Username & Password row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <!-- Username -->
+                    <div class="flex flex-col gap-1.5">
+                        <label for="username" class="text-sm font-medium text-[var(--text-secondary)]">
+                            Username
+                        </label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                            <input
+                                    type="text"
+                                    id="username"
+                                    name="username"
+                                    placeholder="Your username"
+                                    required
+                                    class="auth-input"
+                            />
+                        </div>
+                        <span class="text-xs text-red-400 hidden">Please enter a username</span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="flex flex-col gap-1.5">
+                        <label for="password" class="text-sm font-medium text-[var(--text-secondary)]">
+                            Password
+                        </label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                            <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Create password"
+                                    required
+                                    class="auth-input "
+                            />
+                            <button
+                                    type="button"
+                                    id="toggle-password"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition text-sm"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="text-xs text-red-400 hidden">Please enter a password</span>
+                    </div>
+
+                </div>
+
+                <!-- Email -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="email" class="text-sm font-medium text-[var(--text-secondary)]">
+                        Email Address
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                        <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                required
+                                class="auth-input pl-9"
+                        />
+                    </div>
+                    <span class="text-xs text-red-400 hidden">Please enter a valid email</span>
+                </div>
+
+                <!-- Terms note -->
+                <p class="text-xs text-[var(--text-muted)] text-center leading-relaxed">
+                    By signing up, you agree to our
+                    <a href="" class="text-[var(--accent)] hover:underline">Terms of Service</a>
+                    and
+                    <a href="" class="text-[var(--accent)] hover:underline">Privacy Policy</a>
+                </p>
+
+                <!-- Submit -->
+                <button type="submit" class="auth-btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Create Account
+                </button>
+
+            </form>
+
+            <!-- Divider -->
+            <div class="flex items-center gap-3 my-6">
+                <div class="flex-1 h-px bg-[var(--border)]"></div>
+                <span class="text-xs text-[var(--text-muted)]">already have an account?</span>
+                <div class="flex-1 h-px bg-[var(--border)]"></div>
+            </div>
+
+            <!-- Login link -->
+            <a href="/login" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-[var(--border-light)] text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] transition duration-200">
+                <i class="fa-solid fa-right-to-bracket text-xs"></i>
+                Sign in instead
+            </a>
 
         </div>
-        <div class="mb-3 col-6">
-          <label for="password" class="form-label">Enter Password</label>
-          <input
-            type="password"
-            class="form-control"
-            name="password"
-            placeholder="enter password"
-            required
-          />
-        <div class="invalid-feedback">Invalid Password</div>
-
-        </div>
-      </div>
-      <div class="mb-3">
-        <label for="email" class="form-label">Enter e-Mail</label>
-        <input
-          type="email"
-          name="email"
-          class="form-control"
-          placeholder="enter E-mail"
-          required
-        />
-        <div class="invalid-feedback">Invalid e-mail</div>
-
-      </div>
-
-      <button class="btn btn-success mt-3">Sign Up</button>
-    </form>
-  </div>
+    </div>
 </div>
+
+<script>
+    const toggleBtn = document.getElementById("toggle-password");
+    const passwordInput = document.getElementById("password");
+    toggleBtn.addEventListener("click", () => {
+        const isPassword = passwordInput.type === "password";
+        passwordInput.type = isPassword ? "text" : "password";
+        toggleBtn.innerHTML = isPassword
+            ? '<i class="fa-solid fa-eye-slash"></i>'
+            : '<i class="fa-solid fa-eye"></i>';
+    });
+</script>

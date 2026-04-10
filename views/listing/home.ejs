@@ -1,0 +1,149 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- Hero Section -->
+<div class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+
+    <!-- Background gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#111111] to-[#1a0a0b] z-0"></div>
+
+    <!-- Decorative blobs -->
+    <div class="absolute top-20 left-10 w-72 h-72 bg-[var(--accent)] opacity-5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-[var(--accent)] opacity-5 rounded-full blur-3xl"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--border-light)] bg-[var(--bg-elevated)] text-xs text-[var(--text-muted)] mb-8">
+            <i class="fa-solid fa-circle text-[var(--accent)] text-[6px]"></i>
+            Discover · Stay · Explore
+        </div>
+
+        <h1 class="text-6xl md:text-7xl font-bold text-[var(--text-primary)] tracking-tight leading-tight mb-6">
+            Find Your Next<br/>
+            <span class="text-[var(--accent)]">Adventure</span>
+        </h1>
+
+        <p class="text-[var(--text-muted)] text-lg max-w-xl mx-auto leading-relaxed mb-10">
+            Discover unique stays, handpicked experiences, and unforgettable destinations — all in one place.
+        </p>
+
+        <!-- Search Bar -->
+        <form action="/listings" method="get" class="flex flex-col sm:flex-row items-center gap-3 max-w-xl mx-auto mb-10">
+            <div class="relative flex-1 w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                <input
+                        type="text"
+                        name="search"
+                        placeholder="Search destinations..."
+                        class="auth-input pl-10 py-3 w-full rounded-xl"
+                />
+            </div>
+            <button type="submit"
+                    class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition duration-200 hover:-translate-y-0.5">
+                <i class="fa-solid fa-search text-xs"></i>
+                Search
+            </button>
+        </form>
+
+        <!-- CTA Buttons -->
+        <div class="flex items-center justify-center gap-4 flex-wrap">
+            <a href="/listings"
+               class="flex items-center gap-2 px-7 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition duration-200 hover:-translate-y-0.5">
+                <i class="fa-solid fa-layer-group text-xs"></i>
+                Browse All Stays
+            </a>
+            <a href="/listings/new"
+               class="flex items-center gap-2 px-7 py-3 rounded-xl border border-[var(--border-light)] bg-[var(--bg-elevated)] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] transition duration-200">
+                <i class="fa-solid fa-plus text-xs"></i>
+                List Your Property
+            </a>
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--text-muted)] animate-bounce">
+        <span class="text-xs">Scroll down</span>
+        <i class="fa-solid fa-chevron-down text-xs"></i>
+    </div>
+
+</div>
+
+<!-- Features Section -->
+<div class="max-w-5xl mx-auto px-4 py-20">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-3">Why Wanderlust?</h2>
+        <p class="text-sm text-[var(--text-muted)] max-w-md mx-auto">Everything you need for a perfect stay, in one simple platform.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-7 flex flex-col gap-4 hover:border-[var(--border-light)] transition duration-200">
+            <div class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
+                <i class="fa-solid fa-shield-halved text-[var(--accent)] text-lg"></i>
+            </div>
+            <h3 class="font-semibold text-[var(--text-primary)]">Verified Listings</h3>
+            <p class="text-xs text-[var(--text-muted)] leading-relaxed">Every property is reviewed and verified to ensure you get exactly what you see.</p>
+        </div>
+
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-7 flex flex-col gap-4 hover:border-[var(--border-light)] transition duration-200">
+            <div class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
+                <i class="fa-solid fa-indian-rupee-sign text-[var(--accent)] text-lg"></i>
+            </div>
+            <h3 class="font-semibold text-[var(--text-primary)]">Best Prices</h3>
+            <p class="text-xs text-[var(--text-muted)] leading-relaxed">No hidden fees. No surprises. Find stays that fit every budget with total transparency.</p>
+        </div>
+
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-7 flex flex-col gap-4 hover:border-[var(--border-light)] transition duration-200">
+            <div class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
+                <i class="fa-solid fa-headset text-[var(--accent)] text-lg"></i>
+            </div>
+            <h3 class="font-semibold text-[var(--text-primary)]">24/7 Support</h3>
+            <p class="text-xs text-[var(--text-muted)] leading-relaxed">Our team is always here to help — before, during, and after your stay.</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- How it works -->
+<div class="bg-[var(--bg-secondary)] border-y border-[var(--border)] py-20">
+    <div class="max-w-5xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-3">How It Works</h2>
+            <p class="text-sm text-[var(--text-muted)]">Get started in just three simple steps.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+
+            <div class="flex flex-col items-center text-center gap-4">
+                <div class="w-14 h-14 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--accent)] flex items-center justify-center text-[var(--accent)] font-bold text-lg">1</div>
+                <h3 class="font-semibold text-[var(--text-primary)]">Search a Destination</h3>
+                <p class="text-xs text-[var(--text-muted)] leading-relaxed">Browse hundreds of unique stays across cities, hills, beaches and more.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-4">
+                <div class="w-14 h-14 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--accent)] flex items-center justify-center text-[var(--accent)] font-bold text-lg">2</div>
+                <h3 class="font-semibold text-[var(--text-primary)]">Pick Your Stay</h3>
+                <p class="text-xs text-[var(--text-muted)] leading-relaxed">Read reviews, check the map, and choose the perfect place for your trip.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center gap-4">
+                <div class="w-14 h-14 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--accent)] flex items-center justify-center text-[var(--accent)] font-bold text-lg">3</div>
+                <h3 class="font-semibold text-[var(--text-primary)]">Pack & Go!</h3>
+                <p class="text-xs text-[var(--text-muted)] leading-relaxed">Connect with your host, confirm your booking, and start your adventure.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Final CTA -->
+<div class="max-w-3xl mx-auto px-4 py-20 text-center">
+    <h2 class="text-4xl font-bold text-[var(--text-primary)] mb-4">Your Next Stay Awaits</h2>
+    <p class="text-[var(--text-muted)] text-sm mb-8 max-w-lg mx-auto leading-relaxed">
+        Join thousands of travelers who have already discovered their perfect home away from home on Wanderlust.
+    </p>
+    <a href="/listings"
+       class="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold transition duration-200 hover:-translate-y-0.5">
+        <i class="fa-regular fa-compass text-sm"></i>
+        Start Exploring
+    </a>
+</div>

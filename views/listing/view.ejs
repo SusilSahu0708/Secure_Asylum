@@ -1,129 +1,170 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="row mt-3 mb-3">
-  <div class="col-8 offset-3">
-    <h3 class="mb-3"><%= data.title %></h3>
-  </div>
-  <div class="card listing-card col-6 offset-3">
-    <img
-      src="<%= data.image.url %>"
-      class="card-img-top show-img"
-      alt="doc_img"
-    />
-    <div class="card-body">
-      <b class="owner">Owned by : <%= data.owner.username %></b>
-      <p class="description mt-2"><%= data.description %></p>
-      <p class="price">
-        &#8377; <%= data.price.toLocaleString("en-IN") %>/ Night
-      </p>
-      <b class="location"
-        ><i class="fa-solid fa-location-dot"></i> <%= data.location %>,<span
-          style="font-size: 18px"
-        >
-          <%= data.country %></span
-        ></b
-      ><br />
-      <!-- </p> -->
-    </div>
-  </div>
+<div class="max-w-4xl mx-auto px-4 py-10">
 
-  <div class="row mb-3">
-    <div class="col-7 btns offset-3">
-      <a href="/listings/<%= data._id %>/edit">
-        <button class="edit btn btn-dark">Edit</button>
-      </a>
+    <!-- Title -->
+    <h1 class="text-3xl font-bold text-[var(--text-primary)] mb-6"><%= data.title %></h1>
 
-      <form action="/listings/<%= data._id %>?_method=delete" method="post">
-        <button class="delete btn btn-dark">Delete</button>
-      </form>
+    <!-- Main Image -->
+    <div class="rounded-2xl overflow-hidden border border-[var(--border)] mb-6">
+        <img
+                src="<%= data.image.url %>"
+                alt="<%= data.title %>"
+                class="w-full h-[420px] object-cover"
+        />
     </div>
 
-    <div class="col-8 offset-3 mb-3">
-      <hr />
-      <% if(currUser) { %>
+    <!-- Info Card -->
+    <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 mb-6">
+        <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
 
-      <h4>Leave a Review</h4>
-      <form
-        action="/listings/<%= data._id %>/review"
-        method="post"
-        novalidate
-        class="needs-validation"
-      >
+            <!-- Owner -->
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
+                    <i class="fa-solid fa-user text-[var(--accent)] text-sm"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-[var(--text-muted)]">Hosted by</p>
+                    <p class="text-sm font-semibold text-[var(--text-primary)]">@<%= data.owner.username %></p>
+                </div>
+            </div>
+
+            <!-- Price -->
+            <div class="text-right">
+                <p class="text-xs text-[var(--text-muted)]">per night</p>
+                <p class="text-2xl font-bold text-[var(--text-primary)]">&#8377;<%= data.price.toLocaleString("en-IN") %></p>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-4"><%= data.description %></p>
+
+        <!-- Location -->
+        <div class="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+            <i class="fa-solid fa-location-dot text-[var(--accent)]"></i>
+            <span><%= data.location %>, <span class="font-semibold text-[var(--text-primary)]"><%= data.country %></span></span>
+        </div>
+    </div>
+
+    <!-- Edit / Delete (only for owner) -->
+    <% if(currUser && currUser._id.equals(data.owner._id)) { %>
+        <div class="flex gap-3 mb-8">
+            <a href="/listings/<%= data._id %>/edit"
+               class="flex items-center gap-2 px-5 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] transition duration-200">
+                <i class="fa-solid fa-pen text-xs"></i> Edit
+            </a>
+            <form action="/listings/<%= data._id %>?_method=delete" method="post">
+                <button type="submit"
+                        class="flex items-center gap-2 px-5 py-2 rounded-xl bg-red-900/40 border border-red-800 text-sm font-semibold text-red-400 hover:bg-red-800 hover:text-white transition duration-200">
+                    <i class="fa-solid fa-trash text-xs"></i> Delete
+                </button>
+            </form>
+        </div>
+    <% } %>
+
+    <!-- Map -->
+    <div class="mb-10">
+        <h3 class="text-lg font-semibold text-[var(--text-primary)] mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-map text-[var(--accent)]"></i> Location
+        </h3>
+        <div id="map" class="rounded-2xl border border-[var(--border)] overflow-hidden"></div>
+    </div>
+
+    <hr class="border-[var(--border)] mb-8" />
+
+    <!-- Review Form -->
+    <% if(currUser) { %>
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 mb-8">
+            <h3 class="text-lg font-semibold text-[var(--text-primary)] mb-5 flex items-center gap-2">
+                <i class="fa-solid fa-star text-[var(--accent)]"></i> Leave a Review
+            </h3>
+
+            <form action="/listings/<%= data._id %>/review" method="post" novalidate class="needs-validation flex flex-col gap-5">
+
+                <!-- Star Rating -->
+                <div>
+                    <label class="text-sm font-medium text-[var(--text-secondary)] block mb-3">Rating</label>
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="rating" value="5" />
+                        <label for="star5"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star4" name="rating" value="4" />
+                        <label for="star4"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star3" name="rating" value="3" />
+                        <label for="star3"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star2" name="rating" value="2" />
+                        <label for="star2"><i class="fa-solid fa-star"></i></label>
+                        <input type="radio" id="star1" name="rating" value="1" checked />
+                        <label for="star1"><i class="fa-solid fa-star"></i></label>
+                    </div>
+                </div>
+
+                <!-- Comment -->
+                <div class="flex flex-col gap-1.5">
+                    <label for="comment" class="text-sm font-medium text-[var(--text-secondary)]">Your Comment</label>
+                    <textarea
+                            name="comment"
+                            id="comment"
+                            rows="3"
+                            required
+                            placeholder="Share your experience..."
+                            class="auth-input resize-none"
+                    ></textarea>
+                    <span class="text-xs text-red-400 hidden">Please write a review!</span>
+                </div>
+
+                <button type="submit" class="auth-btn w-fit px-8">
+                    <i class="fa-solid fa-paper-plane text-xs"></i> Submit Review
+                </button>
+
+            </form>
+        </div>
+    <% } %>
+
+    <!-- Reviews List -->
+    <% if(data.reviews.length > 0) { %>
         <div>
-          <label for="rating" class="form-label">Rating</label>
+            <h3 class="text-lg font-semibold text-[var(--text-primary)] mb-5 flex items-center gap-2">
+                <i class="fa-solid fa-comments text-[var(--accent)]"></i> Reviews
+                <span class="text-sm font-normal text-[var(--text-muted)]">(<%= data.reviews.length %>)</span>
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <% data.reviews.forEach((review) => { %>
+                    <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col gap-3">
+
+                        <!-- Reviewer -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
+                                    <i class="fa-solid fa-user text-[var(--accent)] text-xs"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-[var(--text-primary)]">@<%= review.author.username %></span>
+                            </div>
+
+                            <!-- Delete review -->
+                            <% if(currUser && currUser._id.equals(review.author._id)) { %>
+                                <form action="/listings/<%= data._id %>/review/<%= review._id %>?_method=delete" method="post">
+                                    <button type="submit" class="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 transition">
+                                        <i class="fa-solid fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            <% } %>
+                        </div>
+
+                        <!-- Star display -->
+                        <div class="flex gap-0.5">
+                            <% for(let i = 1; i <= 5; i++) { %>
+                                <i class="fa-solid fa-star text-sm <%= i <= review.rating ? 'text-yellow-400' : 'text-[var(--border-light)]' %>"></i>
+                            <% } %>
+                        </div>
+
+                        <!-- Comment -->
+                        <p class="text-sm text-[var(--text-secondary)] leading-relaxed"><%= review.comment %></p>
+
+                    </div>
+                <% }) %>
+            </div>
         </div>
-        <fieldset class="starability-growRotate">
-          <input
-            type="radio"
-            id="no-rate"
-            class="input-no-rate"
-            name="rating"
-            value="1"
-            checked
-            aria-label="No rating."
-          />
-          <input type="radio" id="first-rate1" name="rating" value="1" />
-          <label for="first-rate1" title="Terrible">1 star</label>
-          <input type="radio" id="first-rate2" name="rating" value="2" />
-          <label for="first-rate2" title="Not good">2 stars</label>
-          <input type="radio" id="first-rate3" name="rating" value="3" />
-          <label for="first-rate3" title="Average">3 stars</label>
-          <input type="radio" id="first-rate4" name="rating" value="4" />
-          <label for="first-rate4" title="Very good">4 stars</label>
-          <input type="radio" id="first-rate5" name="rating" value="5" />
-          <label for="first-rate5" title="Amazing">5 stars</label>
-        </fieldset>
-        <div class="mb-3">
-          <label for="comments" class="form-label">Comments</label>
-          <textarea
-            name="comment"
-            id="comment"
-            cols="30"
-            rows="3"
-            class="form-control"
-            required
-          ></textarea>
-          <div class="invalid-feedback">please take a review!</div>
-        </div>
-        <button class="btn btn-success">Submit</button>
-      </form>
-      <% } %>
-    </div>
+    <% } %>
 
-    <div class="col-8 offset-3 mb-3">
-      <!-- <hr /> -->
-
-      <% if(data.reviews.length > 0) { %>
-
-      <p><b>Review section</b></p>
-
-      <div class="row">
-        <% data.reviews.forEach((review) => { %>
-        <div class="card col-5 ms-3 mb-3">
-          <div class="card-body">
-            <h5 class="card-title">@<%= review.author.username %></h5>
-            <p
-              class="starability-result"
-              data-rating="<%= review.rating %>"
-            ></p>
-            <p class="card-text"><%= review.comment %></p>
-          </div>
-          <form
-            action="/listings/<%= data._id %>/review/<%= review._id %>?_method=delete"
-            method="post"
-            class="mb-3 mt-2"
-          >
-            <button class="btn btn-sm btn-danger">Delete</button>
-          </form>
-        </div>
-
-        <% }) %>
-      </div>
-      <% } %>
-    </div>
-    <div class="col-8 offset-3 mb-3">
-      <hr />
-      <div id="map"></div>
-    </div>
-  </div>
 </div>

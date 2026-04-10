@@ -1,33 +1,23 @@
-<% if( success.length != 0 ) { %>
-
-<div
-  class="alert alert-success alert-dismissible fade show col-6 offset-3 mt-3"
-  role="alert"
->
-  <%= success %>
-  <button
-    type="button"
-    class="btn-close"
-    data-bs-dismiss="alert"
-    aria-label="Close"
-  ></button>
-</div>
+<% if(success.length != 0) { %>
+    <div id="flash-success" class="flash-box flash-success" role="alert">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-lg"></i>
+            <span class="text-sm font-medium"><%= success %></span>
+        </div>
+        <button onclick="dismissFlash('flash-success')" class="flash-close" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
 <% } %>
 
-<!-- !_------------------------------ -->
-
 <% if(error.length != 0) { %>
-
-<div
-  class="alert alert-danger alert-dismissible fade show col-6 offset-3 mt-3"
-  role="alert"
->
-  <%= error %>
-  <button
-    type="button"
-    class="btn-close"
-    data-bs-dismiss="alert"
-    aria-label="Close"
-  ></button>
-</div>
-<%} %>
+    <div id="flash-error" class="flash-box flash-error" role="alert">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-circle-exclamation text-lg"></i>
+            <span class="text-sm font-medium"><%= error %></span>
+        </div>
+        <button onclick="dismissFlash('flash-error')" class="flash-close" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+<% } %>
