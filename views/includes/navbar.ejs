@@ -67,3 +67,20 @@
 
     </div>
 </nav>
+
+<script>
+    const currentPath = window.location.pathname;
+    const navItems = document.querySelectorAll(".nav-item");
+
+    navItems.forEach((item) => {
+        const href = item.getAttribute("href");
+        const isActive =
+            href === "/"
+                ? currentPath === "/"
+                : currentPath.startsWith(href);
+
+        if (isActive) {
+            item.classList.add("nav-item-active");
+        }
+    });
+</script>

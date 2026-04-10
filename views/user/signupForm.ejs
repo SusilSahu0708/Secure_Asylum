@@ -1,14 +1,19 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="min-h-[80vh] py-5 flex items-center justify-center px-4">
-    <div class="w-full max-w-md">
+<div class="min-h-[80vh] py-5 flex items-center justify-center px-4 relative overflow-hidden">
+
+    <!-- Background blobs -->
+    <div class="absolute top-10 right-1/4 w-64 h-64 bg-[var(--accent)] opacity-[0.04] rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 left-1/4 w-80 h-80 bg-[var(--accent)] opacity-[0.03] rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-md fade-up">
 
         <!-- Card -->
-        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 shadow-2xl">
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 shadow-2xl auth-card">
 
             <!-- Header -->
             <div class="text-center mb-8">
-                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4 pulse-ring">
                     <i class="fa-solid fa-user-plus text-[var(--accent)] text-xl"></i>
                 </div>
                 <h2 class="text-2xl font-bold text-[var(--text-primary)] tracking-tight">Create an account</h2>
@@ -22,12 +27,10 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                     <!-- Username -->
-                    <div class="flex flex-col gap-1.5">
-                        <label for="username" class="text-sm font-medium text-[var(--text-secondary)]">
-                            Username
-                        </label>
+                    <div class="flex flex-col gap-1.5 input-group">
+                        <label for="username" class="text-sm font-medium text-[var(--text-secondary)]">Username</label>
                         <div class="relative">
-                            <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                            <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"></i>
                             <input
                                     type="text"
                                     id="username"
@@ -41,24 +44,22 @@
                     </div>
 
                     <!-- Password -->
-                    <div class="flex flex-col gap-1.5">
-                        <label for="password" class="text-sm font-medium text-[var(--text-secondary)]">
-                            Password
-                        </label>
+                    <div class="flex flex-col gap-1.5 input-group">
+                        <label for="password" class="text-sm font-medium text-[var(--text-secondary)]">Password</label>
                         <div class="relative">
-                            <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                            <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"></i>
                             <input
                                     type="password"
                                     id="password"
                                     name="password"
                                     placeholder="Create password"
                                     required
-                                    class="auth-input "
+                                    class="auth-input"
                             />
                             <button
                                     type="button"
                                     id="toggle-password"
-                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition text-sm"
+                                    class="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--accent)] transition text-sm cursor-pointer"
                             >
                                 <i class="fa-solid fa-eye"></i>
                             </button>
@@ -69,19 +70,17 @@
                 </div>
 
                 <!-- Email -->
-                <div class="flex flex-col gap-1.5">
-                    <label for="email" class="text-sm font-medium text-[var(--text-secondary)]">
-                        Email Address
-                    </label>
+                <div class="flex flex-col gap-1.5 input-group">
+                    <label for="email" class="text-sm font-medium text-[var(--text-secondary)]">Email Address</label>
                     <div class="relative">
-                        <i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                        <i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"></i>
                         <input
                                 type="email"
                                 id="email"
                                 name="email"
                                 placeholder="you@example.com"
                                 required
-                                class="auth-input pl-9"
+                                class="auth-input"
                         />
                     </div>
                     <span class="text-xs text-red-400 hidden">Please enter a valid email</span>
@@ -111,16 +110,24 @@
             </div>
 
             <!-- Login link -->
-            <a href="/login" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-[var(--border-light)] text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] transition duration-200">
+            <a href="/login"
+               class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-[var(--border-light)] text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] transition duration-200">
                 <i class="fa-solid fa-right-to-bracket text-xs"></i>
                 Sign in instead
             </a>
 
         </div>
+
+        <!-- Bottom hint -->
+        <p class="text-center text-xs text-[var(--text-muted)] mt-4 opacity-60">
+            Join thousands of explorers on <span class="text-[var(--accent)]">Wanderlust</span>
+        </p>
+
     </div>
 </div>
 
 <script>
+    // Toggle password visibility
     const toggleBtn = document.getElementById("toggle-password");
     const passwordInput = document.getElementById("password");
     toggleBtn.addEventListener("click", () => {
@@ -129,5 +136,18 @@
         toggleBtn.innerHTML = isPassword
             ? '<i class="fa-solid fa-eye-slash"></i>'
             : '<i class="fa-solid fa-eye"></i>';
+    });
+
+    // Icon color shifts on input focus
+    document.querySelectorAll(".input-group").forEach((group) => {
+        const input = group.querySelector("input");
+        const icon = group.querySelector(".input-icon");
+        if (!input || !icon) return;
+        input.addEventListener("focus", () => {
+            icon.style.color = "var(--accent)";
+        });
+        input.addEventListener("blur", () => {
+            icon.style.color = "var(--text-muted)";
+        });
     });
 </script>

@@ -129,6 +129,15 @@ body {
     transform: translateY(-1px);
 }
 
+.nav-item-active {
+    color: var(--text-primary) !important;
+    background-color: var(--bg-elevated);
+}
+
+.nav-item-active::after {
+    width: 60% !important;
+}
+
 /* ===== FOOTER ===== */
 .footer-link {
     color: var(--text-muted);
@@ -429,6 +438,19 @@ body {
     box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
 }
 
+
+/* ===== AUTH CARD ===== */
+.auth-card {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.auth-card:focus-within {
+    border-color: rgba(254, 66, 77, 0.2);
+    box-shadow:
+            0 0 40px rgba(254, 66, 77, 0.06),
+            0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
 /* ===== AUTH FORMS ===== */
 .auth-input {
     width: 100%;
@@ -508,6 +530,7 @@ body {
 }
 
 /* ===== CONTACT PAGE ===== */
+/* ===== CONTACT INFO CARD HOVER ===== */
 .contact-info-card {
     display: flex;
     align-items: flex-start;
@@ -516,11 +539,16 @@ body {
     background-color: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 1rem;
-    transition: border-color 0.2s;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
 }
 
 .contact-info-card:hover {
-    border-color: var(--border-light);
+    transform: translateX(6px);
+    border-color: rgba(254, 66, 77, 0.3);
+    box-shadow:
+            0 0 20px rgba(254, 66, 77, 0.07),
+            0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 .contact-info-icon {
@@ -534,4 +562,198 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 0.9rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-info-card:hover .contact-info-icon {
+    background-color: rgba(254, 66, 77, 0.1);
+    border-color: rgba(254, 66, 77, 0.4);
+    transform: scale(1.1);
+}
+
+/* ===== FORM CARD GLOW ON FOCUS ===== */
+.contact-form-card {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-form-card:focus-within {
+    border-color: rgba(254, 66, 77, 0.25);
+    box-shadow:
+            0 0 30px rgba(254, 66, 77, 0.06),
+            0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== ABOUT HERO IMAGE ===== */
+.about-hero-img {
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    box-shadow:
+            0 0 30px rgba(254, 66, 77, 0.08),
+            0 0 60px rgba(254, 66, 77, 0.04);
+}
+
+.about-hero-img:hover {
+    border-color: rgba(254, 66, 77, 0.4);
+    box-shadow:
+            0 0 40px rgba(254, 66, 77, 0.15),
+            0 0 80px rgba(254, 66, 77, 0.08),
+            0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== TILT CARD ===== */
+.tilt-card {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.tilt-card:hover {
+    border-color: var(--accent);
+    box-shadow:
+            0 20px 60px rgba(254, 66, 77, 0.15),
+            0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.tilt-card-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+            circle at 50% 50%,
+            rgba(254, 66, 77, 0.08) 0%,
+            transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tilt-card:hover .tilt-card-glow {
+    opacity: 1;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== FADE UP (instant on load) ===== */
+.fade-up {
+    animation: fadeUp 0.7s ease forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HOVER LIFT ===== */
+.hover-lift {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    border-color: rgba(254, 66, 77, 0.3);
+    box-shadow:
+            0 0 25px rgba(254, 66, 77, 0.08),
+            0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== SPINNING COMPASS ON LOAD ===== */
+.spin-on-load {
+    animation: spinOnce 1s ease forwards;
+}
+
+@keyframes spinOnce {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* ===== PULSE RING on compass container ===== */
+.pulse-ring {
+    position: relative;
+}
+
+.pulse-ring::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    border: 2px solid var(--accent);
+    opacity: 0;
+    animation: pulseRing 2.5s ease-out infinite;
+}
+
+@keyframes pulseRing {
+    0%   { transform: scale(1);   opacity: 0.6; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ===== ICON BOUNCE on hover ===== */
+.icon-bounce {
+    transition: transform 0.2s ease;
+}
+
+.icon-bounce:hover {
+    transform: translateY(-4px) scale(1.1);
+}
+
+/* ===== AVATAR RING PULSE ===== */
+.avatar-ring {
+    position: relative;
+}
+
+.avatar-ring::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    border: 2px solid var(--accent);
+    opacity: 0;
+    animation: pulseRing 3s ease-out infinite;
+}
+
+/* ===== CTA GLOW ===== */
+.cta-glow {
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.cta-glow::before {
+    content: "";
+    position: absolute;
+    top: -60%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(254, 66, 77, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.cta-glow:hover {
+    box-shadow: 0 0 40px rgba(254, 66, 77, 0.1);
+    border-color: var(--border-light);
+}
+
+/* ===== STAT CARD ===== */
+.stat-card {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: rgba(254, 66, 77, 0.3);
+    box-shadow:
+            0 0 25px rgba(254, 66, 77, 0.08),
+            0 8px 24px rgba(0, 0, 0, 0.3);
 }

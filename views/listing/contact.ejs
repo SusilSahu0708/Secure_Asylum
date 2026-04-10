@@ -4,8 +4,8 @@
     <div class="w-full max-w-5xl">
 
         <!-- Header -->
-        <div class="text-center mb-12">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4">
+        <div class="text-center mb-12 fade-up">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4 pulse-ring">
                 <i class="fa-solid fa-envelope text-[var(--accent)] text-xl"></i>
             </div>
             <h1 class="text-4xl font-bold text-[var(--text-primary)] tracking-tight">Get in Touch</h1>
@@ -19,7 +19,7 @@
             <!-- Left: Contact Info -->
             <div class="flex flex-col gap-5">
 
-                <div class="contact-info-card">
+                <div class="contact-info-card scroll-reveal" style="animation-delay: 0s">
                     <div class="contact-info-icon">
                         <i class="fa-solid fa-location-dot text-[var(--accent)]"></i>
                     </div>
@@ -30,7 +30,7 @@
                     </div>
                 </div>
 
-                <div class="contact-info-card">
+                <div class="contact-info-card scroll-reveal" style="animation-delay: 0.1s">
                     <div class="contact-info-icon">
                         <i class="fa-solid fa-envelope text-[var(--accent)]"></i>
                     </div>
@@ -42,7 +42,7 @@
                     </div>
                 </div>
 
-                <div class="contact-info-card">
+                <div class="contact-info-card scroll-reveal" style="animation-delay: 0.2s">
                     <div class="contact-info-icon">
                         <i class="fa-solid fa-phone text-[var(--accent)]"></i>
                     </div>
@@ -54,7 +54,7 @@
                     </div>
                 </div>
 
-                <div class="contact-info-card">
+                <div class="contact-info-card scroll-reveal" style="animation-delay: 0.3s">
                     <div class="contact-info-icon">
                         <i class="fa-solid fa-clock text-[var(--accent)]"></i>
                     </div>
@@ -66,7 +66,7 @@
                 </div>
 
                 <!-- Social -->
-                <div class="flex gap-3 mt-2">
+                <div class="flex gap-3 mt-2 scroll-reveal" style="animation-delay: 0.4s">
                     <a href="" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                     <a href="" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                     <a href="" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
@@ -76,8 +76,8 @@
             </div>
 
             <!-- Right: Contact Form -->
-            <div class="md:col-span-2">
-                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8">
+            <div class="md:col-span-2 scroll-reveal" style="animation-delay: 0.15s">
+                <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 contact-form-card">
 
                     <form action="/contact" method="post" novalidate class="needs-validation flex flex-col gap-5">
 
@@ -158,3 +158,17 @@
         </div>
     </div>
 </div>
+
+<script>
+    // ===== SCROLL REVEAL =====
+    const scrollElements = document.querySelectorAll(".scroll-reveal");
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("revealed");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    scrollElements.forEach((el) => observer.observe(el));
+</script>
