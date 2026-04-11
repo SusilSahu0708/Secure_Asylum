@@ -205,61 +205,103 @@
 </div>
 
 <script>
+    // ===== SCROLL REVEAL =====
+    // Watches elements with .scroll-reveal class and adds .revealed when they enter the viewport
     const scrollElements = document.querySelectorAll(".scroll-reveal");
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                entry.target.classList.add("revealed");
-                observer.unobserve(entry.target);
+                entry.target.classList.add("revealed"); // triggers CSS fade-up transition
+                observer.unobserve(entry.target);        // stop watching once revealed
             }
         });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.15 }); // trigger when 15% of element is visible
     scrollElements.forEach((el) => observer.observe(el));
 
+
+    // ===== COUNTER ANIMATION =====
+    // Animates stat numbers from 0 up to their data-target value when scrolled into view
     const counters = document.querySelectorAll(".counter");
     const counterObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
                 const el = entry.target;
-                const target = parseInt(el.getAttribute("data-target"));
-                const suffix = target >= 10000 ? "k+" : "+";
-                const displayTarget = target >= 10000 ? 10 : target;
+                const target = parseInt(el.getAttribute("data-target")); // e.g. 500, 10000
+                const suffix = target >= 10000 ? "k+" : "+";             // 10000 → "10k+", 500 → "500+"
+                const displayTarget = target >= 10000 ? 10 : target;     // normalize 10000 to 10 for "10k+"
                 let current = 0;
-                const step = Math.ceil(displayTarget / 60);
+                const step = Math.ceil(displayTarget / 60); // divide into ~60 steps for smooth animation
                 const timer = setInterval(() => {
                     current += step;
                     if (current >= displayTarget) {
-                        el.textContent = displayTarget + suffix;
-                        clearInterval(timer);
+                        el.textContent = displayTarget + suffix; // snap to final value
+                        clearInterval(timer);                    // stop the interval
                     } else {
-                        el.textContent = current + suffix;
+                        el.textContent = current + suffix;       // update display each step
                     }
-                }, 25);
-                counterObserver.unobserve(el);
+                }, 25); // runs every 25ms → ~1.5s total animation
+                counterObserver.unobserve(el); // only animate once
             }
         });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.5 }); // trigger when 50% of stat card is visible
     counters.forEach((el) => counterObserver.observe(el));
 
+
+    // ===== ACCENT COLOR — READ FROM CSS VARIABLE =====
+    // Reads --accent from :root so tilt glow matches the theme automatically
+    // This means changing the theme in input.css updates the glow color here too
+    const accentColor = getComputedStyle(document.documentElement)
+        .getPropertyValue("--accent").trim(); // e.g. "#06b6d4"
+
+    // Converts hex color string to "r, g, b" format for use inside rgba()
+    function hexToRgb(hex) {
+        const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        return result
+            ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
+            : "6, 182, 212"; // fallback to cyan if parsing fails
+    }
+
+    const accentRgb = hexToRgb(accentColor); // e.g. "6, 182, 212"
+
+
+    // ===== TILT CARD EFFECT =====
+    // Applies a 3D perspective tilt based on mouse position within the card
+    // Also moves a radial glow to follow the cursor for a spotlight effect
     document.querySelectorAll(".tilt-card").forEach((card) => {
+
         card.addEventListener("mousemove", (e) => {
             const rect = card.getBoundingClientRect();
+
+            // Mouse position relative to card
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
+
+            // Card center point
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -12;
-            const rotateY = ((x - centerX) / centerX) * 12;
+
+            // Calculate rotation — max ±12 degrees
+            const rotateX = ((y - centerY) / centerY) * -12; // tilt up/down
+            const rotateY = ((x - centerX) / centerX) * 12;  // tilt left/right
+
+            // Apply 3D transform with slight scale-up
             card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+
+            // Move glow spotlight to follow cursor
             const glow = card.querySelector(".tilt-card-glow");
-            const glowX = (x / rect.width) * 100;
+            const glowX = (x / rect.width) * 100;   // convert to percentage
             const glowY = (y / rect.height) * 100;
-            glow.style.background = `radial-gradient(circle at ${glowX}% ${glowY}%, rgba(254, 66, 77, 0.12) 0%, transparent 65%)`;
+            glow.style.background = `radial-gradient(circle at ${glowX}% ${glowY}%, rgba(${accentRgb}, 0.12) 0%, transparent 65%)`;
         });
+
         card.addEventListener("mouseleave", () => {
+            // Reset card to flat position smoothly
             card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+
+            // Reset glow to center
             const glow = card.querySelector(".tilt-card-glow");
-            glow.style.background = `radial-gradient(circle at 50% 50%, rgba(254, 66, 77, 0.08) 0%, transparent 70%)`;
+            glow.style.background = `radial-gradient(circle at 50% 50%, rgba(${accentRgb}, 0.08) 0%, transparent 70%)`;
         });
+
     });
 </script>

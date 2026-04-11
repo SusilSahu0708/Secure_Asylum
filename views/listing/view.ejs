@@ -3,24 +3,24 @@
 <div class="max-w-4xl mx-auto px-4 py-10">
 
     <!-- Title -->
-    <h1 class="text-3xl font-bold text-[var(--text-primary)] mb-6"><%= data.title %></h1>
+    <h1 class="text-3xl font-bold text-[var(--text-primary)] mb-6 fade-up"><%= data.title %></h1>
 
     <!-- Main Image -->
-    <div class="rounded-2xl overflow-hidden border border-[var(--border)] mb-6">
+    <div class="rounded-2xl overflow-hidden border border-[var(--border)] mb-6 show-hero-img fade-up group">
         <img
                 src="<%= data.image.url %>"
                 alt="<%= data.title %>"
-                class="w-full h-[420px] object-cover"
+                class="w-full h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
         />
     </div>
 
     <!-- Info Card -->
-    <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 mb-6">
+    <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 mb-6 scroll-reveal hover-lift">
         <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
 
             <!-- Owner -->
             <div class="flex items-center gap-2">
-                <div class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
+                <div class="w-9 h-9 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center pulse-ring">
                     <i class="fa-solid fa-user text-[var(--accent)] text-sm"></i>
                 </div>
                 <div>
@@ -32,7 +32,7 @@
             <!-- Price -->
             <div class="text-right">
                 <p class="text-xs text-[var(--text-muted)]">per night</p>
-                <p class="text-2xl font-bold text-[var(--text-primary)]">&#8377;<%= data.price.toLocaleString("en-IN") %></p>
+                <p class="text-2xl font-bold text-[var(--accent)]">&#8377;<%= data.price.toLocaleString("en-IN") %></p>
             </div>
         </div>
 
@@ -48,14 +48,14 @@
 
     <!-- Edit / Delete (only for owner) -->
     <% if(currUser && currUser._id.equals(data.owner._id)) { %>
-        <div class="flex gap-3 mb-8">
+        <div class="flex gap-3 mb-8 scroll-reveal">
             <a href="/listings/<%= data._id %>/edit"
-               class="flex items-center gap-2 px-5 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] transition duration-200">
+               class="flex items-center gap-2 px-5 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:-translate-y-0.5 transition duration-200">
                 <i class="fa-solid fa-pen text-xs"></i> Edit
             </a>
             <form action="/listings/<%= data._id %>?_method=delete" method="post">
                 <button type="submit"
-                        class="flex items-center gap-2 px-5 py-2 rounded-xl bg-red-900/40 border border-red-800 text-sm font-semibold text-red-400 hover:bg-red-800 hover:text-white transition duration-200">
+                        class="flex items-center gap-2 px-5 py-2 rounded-xl bg-red-900/40 border border-red-800 text-sm font-semibold text-red-400 hover:bg-red-800 hover:text-white hover:-translate-y-0.5 transition duration-200">
                     <i class="fa-solid fa-trash text-xs"></i> Delete
                 </button>
             </form>
@@ -63,18 +63,18 @@
     <% } %>
 
     <!-- Map -->
-    <div class="mb-10">
+    <div class="mb-10 scroll-reveal">
         <h3 class="text-lg font-semibold text-[var(--text-primary)] mb-3 flex items-center gap-2">
             <i class="fa-solid fa-map text-[var(--accent)]"></i> Location
         </h3>
-        <div id="map" class="rounded-2xl border border-[var(--border)] overflow-hidden"></div>
+        <div id="map" class="rounded-2xl border border-[var(--border)] overflow-hidden show-map"></div>
     </div>
 
     <hr class="border-[var(--border)] mb-8" />
 
     <!-- Review Form -->
     <% if(currUser) { %>
-        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 mb-8">
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 mb-8 scroll-reveal contact-form-card">
             <h3 class="text-lg font-semibold text-[var(--text-primary)] mb-5 flex items-center gap-2">
                 <i class="fa-solid fa-star text-[var(--accent)]"></i> Leave a Review
             </h3>
@@ -99,7 +99,7 @@
                 </div>
 
                 <!-- Comment -->
-                <div class="flex flex-col gap-1.5">
+                <div class="flex flex-col gap-1.5 input-group">
                     <label for="comment" class="text-sm font-medium text-[var(--text-secondary)]">Your Comment</label>
                     <textarea
                             name="comment"
@@ -108,6 +108,7 @@
                             required
                             placeholder="Share your experience..."
                             class="auth-input resize-none"
+                            style="padding-left: 1rem;"
                     ></textarea>
                     <span class="text-xs text-red-400 hidden">Please write a review!</span>
                 </div>
@@ -123,14 +124,15 @@
     <!-- Reviews List -->
     <% if(data.reviews.length > 0) { %>
         <div>
-            <h3 class="text-lg font-semibold text-[var(--text-primary)] mb-5 flex items-center gap-2">
+            <h3 class="text-lg font-semibold text-[var(--text-primary)] mb-5 flex items-center gap-2 scroll-reveal">
                 <i class="fa-solid fa-comments text-[var(--accent)]"></i> Reviews
                 <span class="text-sm font-normal text-[var(--text-muted)]">(<%= data.reviews.length %>)</span>
             </h3>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <% data.reviews.forEach((review) => { %>
-                    <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col gap-3">
+                <% data.reviews.forEach((review, index) => { %>
+                    <div class="scroll-reveal review-card bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col gap-3"
+                         style="animation-delay: <%= index * 0.08 %>s">
 
                         <!-- Reviewer -->
                         <div class="flex items-center justify-between">
@@ -144,7 +146,7 @@
                             <!-- Delete review -->
                             <% if(currUser && currUser._id.equals(review.author._id)) { %>
                                 <form action="/listings/<%= data._id %>/review/<%= review._id %>?_method=delete" method="post">
-                                    <button type="submit" class="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 transition">
+                                    <button type="submit" class="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 transition hover:-translate-y-0.5">
                                         <i class="fa-solid fa-trash"></i> Delete
                                     </button>
                                 </form>
@@ -168,3 +170,17 @@
     <% } %>
 
 </div>
+
+<script>
+    // ===== SCROLL REVEAL =====
+    const scrollElements = document.querySelectorAll(".scroll-reveal");
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("revealed");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    scrollElements.forEach((el) => observer.observe(el));
+</script>

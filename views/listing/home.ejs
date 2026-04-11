@@ -1,25 +1,33 @@
 <% layout("/layouts/boilerplate") %>
 
-<!-- Hero Section -->
+<!-- ===== HERO SECTION ===== -->
 <div class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
 
-    <!-- Background gradient -->
-    <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#111111] to-[#1a0a0b] z-0"></div>
+    <!-- Background gradient — updated to cyan theme -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#0a0f12] to-[#0a0d10] z-0"></div>
 
     <!-- Decorative blobs -->
-    <div class="absolute top-20 left-10 w-72 h-72 bg-[var(--accent)] opacity-5 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-20 right-10 w-96 h-96 bg-[var(--accent)] opacity-5 rounded-full blur-3xl"></div>
+    <div class="absolute top-20 left-10 w-72 h-72 bg-[var(--accent)] opacity-[0.06] rounded-full blur-3xl animate-pulse"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-[var(--accent)] opacity-[0.04] rounded-full blur-3xl animate-pulse" style="animation-delay: 1s"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--accent)] opacity-[0.02] rounded-full blur-3xl pointer-events-none"></div>
 
     <!-- Hero Content -->
-    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--border-light)] bg-[var(--bg-elevated)] text-xs text-[var(--text-muted)] mb-8">
-            <i class="fa-solid fa-circle text-[var(--accent)] text-[6px]"></i>
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-up">
+
+        <!-- Badge -->
+        <div class="inline-flex items-center mt-2 md:mt-0 gap-2 px-4 py-1.5 rounded-full border border-[var(--accent-border-sm)] bg-[var(--accent-bg-sm)] text-xs text-[var(--accent)] mb-8">
+            <i class="fa-solid fa-circle text-[6px]"></i>
             Discover · Stay · Explore
         </div>
 
+        <!-- Headline -->
         <h1 class="text-6xl md:text-7xl font-bold text-[var(--text-primary)] tracking-tight leading-tight mb-6">
             Find Your Next<br/>
-            <span class="text-[var(--accent)]">Adventure</span>
+            <span class="text-[var(--accent)] relative">
+        Adventure
+                <!-- Underline glow -->
+        <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-[var(--accent)] opacity-40 rounded-full blur-sm"></span>
+      </span>
         </h1>
 
         <p class="text-[var(--text-muted)] text-lg max-w-xl mx-auto leading-relaxed mb-10">
@@ -27,7 +35,8 @@
         </p>
 
         <!-- Search Bar -->
-        <form action="/listings" method="get" class="flex flex-col sm:flex-row items-center gap-3 max-w-xl mx-auto mb-10">
+        <form action="/listings" method="get"
+              class="flex flex-col sm:flex-row items-center gap-3 max-w-xl mx-auto mb-10">
             <div class="relative flex-1 w-full">
                 <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
                 <input
@@ -45,55 +54,78 @@
         </form>
 
         <!-- CTA Buttons -->
-        <div class="flex items-center justify-center gap-4 flex-wrap">
+        <div class="flex items-center justify-center gap-4 flex-wrap mb-2 md:mb-0">
             <a href="/listings"
-               class="flex items-center gap-2 px-7 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition duration-200 hover:-translate-y-0.5">
+               class="flex items-center gap-2 px-7 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_20px_var(--accent-glow-lg)]">
                 <i class="fa-solid fa-layer-group text-xs"></i>
                 Browse All Stays
             </a>
             <a href="/listings/new"
-               class="flex items-center gap-2 px-7 py-3 rounded-xl border border-[var(--border-light)] bg-[var(--bg-elevated)] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] transition duration-200">
+               class="flex items-center gap-2 px-7 py-3 rounded-xl border border-[var(--border-light)] bg-[var(--bg-elevated)] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent-bg-sm)] transition duration-200">
                 <i class="fa-solid fa-plus text-xs"></i>
                 List Your Property
             </a>
         </div>
+
     </div>
 
     <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--text-muted)] animate-bounce">
-        <span class="text-xs">Scroll down</span>
+    <div class="hidden md:absolute bottom-8 left-1/2 -translate-x-1/2 md:flex flex-col items-center gap-2 text-[var(--text-muted)] animate-bounce">
+        <span class="text-xs tracking-widest uppercase">Scroll</span>
         <i class="fa-solid fa-chevron-down text-xs"></i>
     </div>
 
 </div>
 
-<!-- Features Section -->
+<!-- ===== STATS BAR ===== -->
+<div class="border-y border-[var(--border)] bg-[var(--bg-secondary)]">
+    <div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="scroll-reveal" style="animation-delay: 0s">
+            <p class="text-2xl font-bold text-[var(--accent)]">500+</p>
+            <p class="text-xs text-[var(--text-muted)] uppercase tracking-wider mt-1">Listings</p>
+        </div>
+        <div class="scroll-reveal" style="animation-delay: 0.1s">
+            <p class="text-2xl font-bold text-[var(--accent)]">120+</p>
+            <p class="text-xs text-[var(--text-muted)] uppercase tracking-wider mt-1">Cities</p>
+        </div>
+        <div class="scroll-reveal" style="animation-delay: 0.2s">
+            <p class="text-2xl font-bold text-[var(--accent)]">10k+</p>
+            <p class="text-xs text-[var(--text-muted)] uppercase tracking-wider mt-1">Travelers</p>
+        </div>
+        <div class="scroll-reveal" style="animation-delay: 0.3s">
+            <p class="text-2xl font-bold text-[var(--accent)]">4.9★</p>
+            <p class="text-xs text-[var(--text-muted)] uppercase tracking-wider mt-1">Avg Rating</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FEATURES SECTION ===== -->
 <div class="max-w-5xl mx-auto px-4 py-20">
-    <div class="text-center mb-12">
+    <div class="text-center mb-12 scroll-reveal">
         <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-3">Why Wanderlust?</h2>
         <p class="text-sm text-[var(--text-muted)] max-w-md mx-auto">Everything you need for a perfect stay, in one simple platform.</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
 
-        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-7 flex flex-col gap-4 hover:border-[var(--border-light)] transition duration-200">
-            <div class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
+        <div class="scroll-reveal hover-lift bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-7 flex flex-col gap-4" style="animation-delay: 0s">
+            <div class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center icon-bounce">
                 <i class="fa-solid fa-shield-halved text-[var(--accent)] text-lg"></i>
             </div>
             <h3 class="font-semibold text-[var(--text-primary)]">Verified Listings</h3>
             <p class="text-xs text-[var(--text-muted)] leading-relaxed">Every property is reviewed and verified to ensure you get exactly what you see.</p>
         </div>
 
-        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-7 flex flex-col gap-4 hover:border-[var(--border-light)] transition duration-200">
-            <div class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
+        <div class="scroll-reveal hover-lift bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-7 flex flex-col gap-4" style="animation-delay: 0.15s">
+            <div class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center icon-bounce">
                 <i class="fa-solid fa-indian-rupee-sign text-[var(--accent)] text-lg"></i>
             </div>
             <h3 class="font-semibold text-[var(--text-primary)]">Best Prices</h3>
             <p class="text-xs text-[var(--text-muted)] leading-relaxed">No hidden fees. No surprises. Find stays that fit every budget with total transparency.</p>
         </div>
 
-        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-7 flex flex-col gap-4 hover:border-[var(--border-light)] transition duration-200">
-            <div class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
+        <div class="scroll-reveal hover-lift bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-7 flex flex-col gap-4" style="animation-delay: 0.3s">
+            <div class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center icon-bounce">
                 <i class="fa-solid fa-headset text-[var(--accent)] text-lg"></i>
             </div>
             <h3 class="font-semibold text-[var(--text-primary)]">24/7 Support</h3>
@@ -103,30 +135,33 @@
     </div>
 </div>
 
-<!-- How it works -->
+<!-- ===== HOW IT WORKS ===== -->
 <div class="bg-[var(--bg-secondary)] border-y border-[var(--border)] py-20">
     <div class="max-w-5xl mx-auto px-4">
-        <div class="text-center mb-12">
+        <div class="text-center mb-12 scroll-reveal">
             <h2 class="text-3xl font-bold text-[var(--text-primary)] mb-3">How It Works</h2>
             <p class="text-sm text-[var(--text-muted)]">Get started in just three simple steps.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 relative">
 
-            <div class="flex flex-col items-center text-center gap-4">
-                <div class="w-14 h-14 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--accent)] flex items-center justify-center text-[var(--accent)] font-bold text-lg">1</div>
+            <!-- Connector line (desktop only) -->
+            <div class="hidden sm:block absolute top-7 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-[var(--accent-border-sm)] to-transparent"></div>
+
+            <div class="scroll-reveal flex flex-col items-center text-center gap-4" style="animation-delay: 0s">
+                <div class="w-14 h-14 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--accent)] flex items-center justify-center text-[var(--accent)] font-bold text-lg pulse-ring">1</div>
                 <h3 class="font-semibold text-[var(--text-primary)]">Search a Destination</h3>
                 <p class="text-xs text-[var(--text-muted)] leading-relaxed">Browse hundreds of unique stays across cities, hills, beaches and more.</p>
             </div>
 
-            <div class="flex flex-col items-center text-center gap-4">
-                <div class="w-14 h-14 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--accent)] flex items-center justify-center text-[var(--accent)] font-bold text-lg">2</div>
+            <div class="scroll-reveal flex flex-col items-center text-center gap-4" style="animation-delay: 0.2s">
+                <div class="w-14 h-14 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--accent)] flex items-center justify-center text-[var(--accent)] font-bold text-lg pulse-ring">2</div>
                 <h3 class="font-semibold text-[var(--text-primary)]">Pick Your Stay</h3>
                 <p class="text-xs text-[var(--text-muted)] leading-relaxed">Read reviews, check the map, and choose the perfect place for your trip.</p>
             </div>
 
-            <div class="flex flex-col items-center text-center gap-4">
-                <div class="w-14 h-14 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--accent)] flex items-center justify-center text-[var(--accent)] font-bold text-lg">3</div>
+            <div class="scroll-reveal flex flex-col items-center text-center gap-4" style="animation-delay: 0.4s">
+                <div class="w-14 h-14 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--accent)] flex items-center justify-center text-[var(--accent)] font-bold text-lg pulse-ring">3</div>
                 <h3 class="font-semibold text-[var(--text-primary)]">Pack & Go!</h3>
                 <p class="text-xs text-[var(--text-muted)] leading-relaxed">Connect with your host, confirm your booking, and start your adventure.</p>
             </div>
@@ -135,15 +170,43 @@
     </div>
 </div>
 
-<!-- Final CTA -->
-<div class="max-w-3xl mx-auto px-4 py-20 text-center">
-    <h2 class="text-4xl font-bold text-[var(--text-primary)] mb-4">Your Next Stay Awaits</h2>
-    <p class="text-[var(--text-muted)] text-sm mb-8 max-w-lg mx-auto leading-relaxed">
-        Join thousands of travelers who have already discovered their perfect home away from home on Wanderlust.
-    </p>
-    <a href="/listings"
-       class="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold transition duration-200 hover:-translate-y-0.5">
-        <i class="fa-regular fa-compass text-sm"></i>
-        Start Exploring
-    </a>
+<!-- ===== FINAL CTA ===== -->
+<div class="max-w-3xl mx-auto px-4 py-20 text-center scroll-reveal">
+
+    <!-- Glow behind CTA -->
+    <div class="relative">
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="w-96 h-32 bg-[var(--accent)] opacity-[0.04] rounded-full blur-3xl"></div>
+        </div>
+
+        <h2 class="text-4xl font-bold text-[var(--text-primary)] mb-4 relative">Your Next Stay Awaits</h2>
+        <p class="text-[var(--text-muted)] text-sm mb-8 max-w-lg mx-auto leading-relaxed relative">
+            Join thousands of travelers who have already discovered their perfect home away from home on Wanderlust.
+        </p>
+        <div class="flex items-center justify-center gap-4 flex-wrap relative">
+            <a href="/listings" class="explore-btn">
+                <i class="fa-regular fa-compass explore-btn-icon"></i>
+                <span class="explore-btn-text">Start Exploring</span>
+            </a>
+            <a href="/about"
+               class="inline-flex items-center gap-2 px-8 py-3 rounded-xl border border-[var(--border-light)] bg-[var(--bg-elevated)] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent-bg-sm)] transition duration-200">
+                <i class="fa-solid fa-circle-info text-xs"></i>
+                Learn More
+            </a>
+        </div>
+    </div>
 </div>
+
+<script>
+    // ===== SCROLL REVEAL =====
+    const scrollElements = document.querySelectorAll(".scroll-reveal");
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("revealed");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    scrollElements.forEach((el) => observer.observe(el));
+</script>
