@@ -1,14 +1,19 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="min-h-[80vh] flex items-start justify-center px-4 py-10">
-    <div class="w-full max-w-2xl">
+<div class="min-h-[80vh] flex items-start justify-center px-4 py-10 relative overflow-hidden">
+
+    <!-- Background blobs -->
+    <div class="absolute top-10 left-1/4 w-72 h-72 bg-[var(--accent)] opacity-[0.04] rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-[var(--accent)] opacity-[0.03] rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-2xl fade-up">
 
         <!-- Card -->
-        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 shadow-2xl">
+        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 shadow-2xl auth-card">
 
             <!-- Header -->
             <div class="mb-8">
-                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4 pulse-ring">
                     <i class="fa-solid fa-plus text-[var(--accent)] text-lg"></i>
                 </div>
                 <h2 class="text-2xl font-bold text-[var(--text-primary)] tracking-tight">Create a Listing</h2>
@@ -25,10 +30,10 @@
             >
 
                 <!-- Title -->
-                <div class="flex flex-col gap-1.5">
+                <div class="flex flex-col gap-1.5 input-group">
                     <label class="text-sm font-medium text-[var(--text-secondary)]">Title</label>
                     <div class="relative">
-                        <i class="fa-solid fa-heading absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                        <i class="fa-solid fa-heading absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"></i>
                         <input
                                 type="text"
                                 name="title"
@@ -41,7 +46,7 @@
                 </div>
 
                 <!-- Description -->
-                <div class="flex flex-col gap-1.5">
+                <div class="flex flex-col gap-1.5 input-group">
                     <label class="text-sm font-medium text-[var(--text-secondary)]">Description</label>
                     <textarea
                             name="description"
@@ -57,7 +62,7 @@
                 <div class="flex flex-col gap-1.5">
                     <label class="text-sm font-medium text-[var(--text-secondary)]">Property Image</label>
                     <label for="image" class="upload-box" id="upload-label">
-                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-[var(--accent)]"></i>
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-[var(--accent)] upload-icon"></i>
                         <span class="text-sm text-[var(--text-secondary)]">Click to upload an image</span>
                         <span class="text-xs text-[var(--text-muted)]" id="file-name">JPG, PNG, WEBP supported</span>
                         <input
@@ -69,16 +74,26 @@
                                 class="hidden"
                         />
                     </label>
+
+                    <!-- Image preview -->
+                    <div id="image-preview-wrapper" class="hidden mt-2">
+                        <img
+                                id="image-preview"
+                                src=""
+                                alt="Preview"
+                                class="w-full h-48 object-cover rounded-xl border border-[var(--border)] opacity-90"
+                        />
+                    </div>
                 </div>
 
                 <!-- Price & Country -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                     <!-- Price -->
-                    <div class="flex flex-col gap-1.5">
+                    <div class="flex flex-col gap-1.5 input-group">
                         <label class="text-sm font-medium text-[var(--text-secondary)]">Price per Night</label>
                         <div class="relative">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm font-medium">&#8377;</span>
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm font-medium input-icon">&#8377;</span>
                             <input
                                     type="number"
                                     name="price"
@@ -91,10 +106,10 @@
                     </div>
 
                     <!-- Country -->
-                    <div class="flex flex-col gap-1.5">
+                    <div class="flex flex-col gap-1.5 input-group">
                         <label class="text-sm font-medium text-[var(--text-secondary)]">Country</label>
                         <div class="relative">
-                            <i class="fa-solid fa-earth-asia absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                            <i class="fa-solid fa-earth-asia absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"></i>
                             <input
                                     type="text"
                                     name="country"
@@ -109,10 +124,10 @@
                 </div>
 
                 <!-- Location -->
-                <div class="flex flex-col gap-1.5">
+                <div class="flex flex-col gap-1.5 input-group">
                     <label class="text-sm font-medium text-[var(--text-secondary)]">Location</label>
                     <div class="relative">
-                        <i class="fa-solid fa-location-dot absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm"></i>
+                        <i class="fa-solid fa-location-dot absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"></i>
                         <input
                                 type="text"
                                 name="location"
@@ -137,17 +152,55 @@
 
             </form>
         </div>
+
+        <!-- Bottom hint -->
+        <p class="text-center text-xs text-[var(--text-muted)] mt-4 opacity-60">
+            Your listing will be visible to thousands of travelers on <span class="text-[var(--accent)]">Wanderlust</span>
+        </p>
+
     </div>
 </div>
 
 <script>
-    // Show selected filename in upload box
+    // ===== IMAGE UPLOAD PREVIEW =====
     const imageInput = document.getElementById("image");
     const fileName = document.getElementById("file-name");
+    const previewWrapper = document.getElementById("image-preview-wrapper");
+    const previewImg = document.getElementById("image-preview");
+    const uploadIcon = document.querySelector(".upload-icon");
+
     imageInput.addEventListener("change", () => {
         if (imageInput.files.length > 0) {
-            fileName.textContent = imageInput.files[0].name;
-            fileName.classList.add("text-[var(--accent)]");
+            const file = imageInput.files[0];
+            fileName.textContent = file.name;
+            fileName.style.color = "var(--accent)";
+
+            // Show image preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                previewWrapper.classList.remove("hidden");
+                previewWrapper.style.animation = "fadeUp 0.4s ease forwards";
+            };
+            reader.readAsDataURL(file);
+
+            // Animate upload icon
+            uploadIcon.style.transform = "scale(1.2)";
+            uploadIcon.style.transition = "transform 0.2s ease";
+            setTimeout(() => uploadIcon.style.transform = "scale(1)", 200);
         }
+    });
+
+    // ===== ICON COLOR ON FOCUS =====
+    document.querySelectorAll(".input-group").forEach((group) => {
+        const input = group.querySelector("input, textarea");
+        const icon = group.querySelector(".input-icon");
+        if (!input || !icon) return;
+        input.addEventListener("focus", () => {
+            icon.style.color = "var(--accent)";
+        });
+        input.addEventListener("blur", () => {
+            icon.style.color = "";
+        });
     });
 </script>

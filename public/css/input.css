@@ -1,6 +1,22 @@
 @import "tailwindcss";
 
-/* ===== THEME VARIABLES ===== */
+/*====== Old Theme RED ======*/
+/*:root {*/
+/*    --bg-primary: #0a0a0a;*/
+/*    --bg-secondary: #111111;*/
+/*    --bg-card: #1a1a1a;*/
+/*    --bg-elevated: #222222;*/
+/*    --text-primary: #f5f5f5;*/
+/*    --text-secondary: #a3a3a3;*/
+/*    --text-muted: #525252;*/
+/*    --accent: #fe424d;*/
+/*    --accent-hover: #e03038;*/
+/*    --border: #2a2a2a;*/
+/*    --border-light: #333333;*/
+/*    --font-main: "Plus Jakarta Sans", sans-serif;*/
+/*}*/
+
+/* ===== THEME VARIABLES — CYAN/TEAL ===== */
 :root {
     --bg-primary: #0a0a0a;
     --bg-secondary: #111111;
@@ -11,19 +27,49 @@
     --text-secondary: #a3a3a3;
     --text-muted: #525252;
 
-    --accent: #fe424d;
-    --accent-hover: #e03038;
+    --accent: #06b6d4;
+    --accent-hover: #0891b2;
 
     --border: #2a2a2a;
     --border-light: #333333;
 
     --font-main: "Plus Jakarta Sans", sans-serif;
+
+    /* ===== DERIVED ACCENT RGBA VALUES ===== */
+    --accent-glow-sm:   rgba(6, 182, 212, 0.06);
+    --accent-glow-md:   rgba(6, 182, 212, 0.08);
+    --accent-glow-lg:   rgba(6, 182, 212, 0.12);
+    --accent-glow-xl:   rgba(6, 182, 212, 0.15);
+    --accent-border-sm: rgba(6, 182, 212, 0.2);
+    --accent-border-md: rgba(6, 182, 212, 0.25);
+    --accent-border-lg: rgba(6, 182, 212, 0.3);
+    --accent-border-xl: rgba(6, 182, 212, 0.4);
+    --accent-bg-sm:     rgba(6, 182, 212, 0.07);
+    --accent-bg-md:     rgba(6, 182, 212, 0.1);
+    --accent-bg-lg:     rgba(6, 182, 212, 0.12);
+
+    /* ===== SEMANTIC COLORS ===== */
+    --success-bg:     #052e16;
+    --success-border: #166534;
+    --success-text:   #86efac;
+    --error-bg:       #2d0a0a;
+    --error-border:   #991b1b;
+    --error-text:     #fca5a5;
+    --delete-bg:      #dc2626;
+    --delete-hover:   #b91c1c;
+    --edit-bg:        #16a34a;
+    --edit-hover:     #15803d;
+    --validation-red: #ef4444;
+    --validation-red-glow: rgba(239, 68, 68, 0.15);
 }
 
 /* ===== BASE ===== */
 body {
     font-family: var(--font-main);
     background-color: var(--bg-primary);
+    background-image:
+            radial-gradient(ellipse 80% 40% at 50% 0%, rgba(6, 182, 212, 0.12) 0%, transparent 100%);
+    background-attachment: fixed;
     color: var(--text-primary);
     display: flex;
     flex-direction: column;
@@ -127,6 +173,25 @@ body {
 .nav-item-filled:hover {
     background-color: var(--accent-hover);
     transform: translateY(-1px);
+}
+
+.nav-item-active {
+    color: var(--text-primary) !important;
+    background-color: var(--bg-elevated);
+}
+
+.nav-item-active::after {
+    width: 60% !important;
+}
+
+/* ===== HAMBURGER LINES ===== */
+.hamburger-line {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background-color: var(--text-primary);
+    border-radius: 999px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 /* ===== FOOTER ===== */
@@ -282,24 +347,24 @@ body {
 }
 
 .delete {
-    background-color: #dc2626;
+    background-color: var(--delete-bg);
     border: 0;
     transition: background-color 0.2s;
 }
 
 .delete:hover {
-    background-color: #b91c1c;
+    background-color: var(--delete-hover);
 }
 
 .edit {
-    background-color: #16a34a;
+    background-color: var(--edit-bg);
     border: 0;
     width: 80px;
     transition: background-color 0.2s;
 }
 
 .edit:hover {
-    background-color: #15803d;
+    background-color: var(--edit-hover);
 }
 
 .edit a {
@@ -349,6 +414,45 @@ body {
     border: 1px solid var(--border);
 }
 
+/* ===== SHOW PAGE HERO IMAGE ===== */
+.show-hero-img {
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    box-shadow:
+            0 0 30px var(--accent-glow-sm),
+            0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.show-hero-img:hover {
+    border-color: var(--accent-border-lg);
+    box-shadow:
+            0 0 50px var(--accent-glow-lg),
+            0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== SHOW PAGE MAP ===== */
+.show-map {
+    height: 280px;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.show-map:hover {
+    border-color: var(--accent-border-md);
+    box-shadow: 0 0 25px var(--accent-bg-sm);
+}
+
+/* ===== REVIEW CARD ===== */
+.review-card {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-border-sm);
+    box-shadow:
+            0 0 20px var(--accent-glow-sm),
+            0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
 /* ===== FILE UPLOAD ===== */
 .upload-box {
     display: flex;
@@ -370,11 +474,10 @@ body {
     background-color: var(--bg-card);
 }
 
-
 /* ===== FLASH MESSAGES ===== */
 .flash-box {
     position: fixed;
-    top: 5rem;        /* below navbar */
+    top: 5rem;
     left: 50%;
     transform: translateX(-50%);
     z-index: 9999;
@@ -390,15 +493,15 @@ body {
 }
 
 .flash-success {
-    background-color: #052e16;
-    border-color: #166534;
-    color: #86efac;
+    background-color: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
 }
 
 .flash-error {
-    background-color: #2d0a0a;
-    border-color: #991b1b;
-    color: #fca5a5;
+    background-color: var(--error-bg);
+    border-color: var(--error-border);
+    color: var(--error-text);
 }
 
 .flash-close {
@@ -423,10 +526,23 @@ body {
     from { opacity: 0; transform: translateX(-50%) translateY(-12px); }
     to   { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
+
 /* ===== VALIDATION ===== */
 .auth-input.border-red-500 {
-    border-color: #ef4444;
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+    border-color: var(--validation-red);
+    box-shadow: 0 0 0 3px var(--validation-red-glow);
+}
+
+/* ===== AUTH CARD ===== */
+.auth-card {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.auth-card:focus-within {
+    border-color: var(--accent-border-sm);
+    box-shadow:
+            0 0 40px var(--accent-glow-sm),
+            0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
 /* ===== AUTH FORMS ===== */
@@ -435,7 +551,7 @@ body {
     background-color: var(--bg-elevated);
     border: 1px solid var(--border-light);
     border-radius: 0.75rem;
-    padding: 0.65rem 1rem 0.65rem 2.5rem; /* ← explicit left padding */
+    padding: 0.65rem 1rem 0.65rem 2.5rem;
     color: var(--text-primary);
     font-size: 0.875rem;
     font-family: var(--font-main);
@@ -449,7 +565,7 @@ body {
 
 .auth-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(254, 66, 77, 0.15);
+    box-shadow: 0 0 0 3px var(--accent-border-sm);
 }
 
 .auth-btn {
@@ -507,7 +623,7 @@ body {
     transform: scale(1.2);
 }
 
-/* ===== CONTACT PAGE ===== */
+/* ===== CONTACT INFO CARD ===== */
 .contact-info-card {
     display: flex;
     align-items: flex-start;
@@ -516,11 +632,16 @@ body {
     background-color: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 1rem;
-    transition: border-color 0.2s;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
 }
 
 .contact-info-card:hover {
-    border-color: var(--border-light);
+    transform: translateX(6px);
+    border-color: var(--accent-border-lg);
+    box-shadow:
+            0 0 20px var(--accent-bg-sm),
+            0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 .contact-info-icon {
@@ -534,4 +655,262 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 0.9rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-info-card:hover .contact-info-icon {
+    background-color: var(--accent-bg-md);
+    border-color: var(--accent-border-xl);
+    transform: scale(1.1);
+}
+
+/* ===== FORM CARD GLOW ON FOCUS ===== */
+.contact-form-card {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-form-card:focus-within {
+    border-color: var(--accent-border-md);
+    box-shadow:
+            0 0 30px var(--accent-glow-sm),
+            0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== ABOUT HERO IMAGE ===== */
+.about-hero-img {
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    box-shadow:
+            0 0 30px var(--accent-glow-md),
+            0 0 60px var(--accent-glow-sm);
+}
+
+.about-hero-img:hover {
+    border-color: var(--accent-border-xl);
+    box-shadow:
+            0 0 40px var(--accent-glow-xl),
+            0 0 80px var(--accent-glow-md),
+            0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== TILT CARD ===== */
+.tilt-card {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.tilt-card:hover {
+    border-color: var(--accent);
+    box-shadow:
+            0 20px 60px var(--accent-glow-xl),
+            0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.tilt-card-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+            circle at 50% 50%,
+            var(--accent-glow-md) 0%,
+            transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tilt-card:hover .tilt-card-glow {
+    opacity: 1;
+}
+
+/* ===== SCROLL REVEAL ===== */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== FADE UP ===== */
+.fade-up {
+    animation: fadeUp 0.7s ease forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HOVER LIFT ===== */
+.hover-lift {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-border-lg);
+    box-shadow:
+            0 0 25px var(--accent-glow-md),
+            0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== SPINNING COMPASS ===== */
+.spin-on-load {
+    animation: spinOnce 1s ease forwards;
+}
+
+@keyframes spinOnce {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* ===== PULSE RING ===== */
+.pulse-ring {
+    position: relative;
+}
+
+.pulse-ring::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    border: 2px solid var(--accent);
+    opacity: 0;
+    animation: pulseRing 2.5s ease-out infinite;
+}
+
+@keyframes pulseRing {
+    0%   { transform: scale(1);   opacity: 0.6; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ===== ICON BOUNCE ===== */
+.icon-bounce {
+    transition: transform 0.2s ease;
+}
+
+.icon-bounce:hover {
+    transform: translateY(-4px) scale(1.1);
+}
+
+/* ===== AVATAR RING PULSE ===== */
+.avatar-ring {
+    position: relative;
+}
+
+.avatar-ring::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    border: 2px solid var(--accent);
+    opacity: 0;
+    animation: pulseRing 3s ease-out infinite;
+}
+
+/* ===== CTA GLOW ===== */
+.cta-glow {
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.cta-glow::before {
+    content: "";
+    position: absolute;
+    top: -60%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(ellipse, var(--accent-bg-sm) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.cta-glow:hover {
+    box-shadow: 0 0 40px var(--accent-glow-md);
+    border-color: var(--border-light);
+}
+
+/* ===== STAT CARD ===== */
+.stat-card {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--accent-border-lg);
+    box-shadow:
+            0 0 25px var(--accent-glow-md),
+            0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ===== EXPLORE BUTTON ===== */
+.explore-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 0.75rem 2rem;
+    border-radius: 0.75rem;
+    background-color: var(--accent);
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    overflow: hidden;
+    transition: background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+.explore-btn:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 0 24px var(--accent-glow-lg);
+    transform: translateY(-2px);
+}
+
+/* Icon — hidden and rotated by default, slides in on hover */
+.explore-btn-icon {
+    display: inline-block;
+    font-size: 1.1rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    max-width: 0;
+    opacity: 0;
+    transform: rotate(-180deg);
+    overflow: hidden;
+    transition: max-width 0.4s ease,
+    opacity 0.3s ease,
+    transform 0.5s ease,
+    margin 0.4s ease;
+    margin-right: 0;
+    white-space: nowrap;
+}
+
+/* Text — centered by default */
+.explore-btn-text {
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+/* On hover: icon expands and spins in, text shifts right */
+.explore-btn:hover .explore-btn-icon {
+    max-width: 1.1rem;
+    opacity: 1;
+    transform: rotate(360deg);
+    margin-right: 0.5rem;
+}
+
+.explore-btn:hover .explore-btn-text {
+    transform: translateX(0);
 }
