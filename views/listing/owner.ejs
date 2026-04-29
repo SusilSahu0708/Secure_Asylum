@@ -1,0 +1,304 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="max-w-6xl mx-auto px-4 py-10">
+
+  <!-- Profile Header -->
+  <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 mb-8 scroll-reveal">
+    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+
+      <!-- Avatar -->
+      <div class="relative">
+        <div class="w-24 h-24 rounded-full bg-[var(--bg-elevated)] border-2 border-[var(--accent)] flex items-center justify-center avatar-ring flex-shrink-0">
+          <i class="fa-solid fa-user text-[var(--accent)] text-4xl"></i>
+        </div>
+        <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-green-500 border-2 border-[var(--bg-card)]"></div>
+      </div>
+
+      <!-- Info -->
+      <div class="flex-1 text-center sm:text-left">
+        <h1 class="text-2xl font-bold text-[var(--text-primary)]">@<%= currUser.username %></h1>
+        <p class="text-sm text-[var(--text-muted)] mt-0.5"><%= currUser.email %></p>
+
+        <div class="flex flex-wrap justify-center sm:justify-start gap-4 mt-4">
+          <div class="text-center">
+            <p class="text-xl font-bold text-[var(--accent)]"><%= listings.length %></p>
+            <p class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Listings</p>
+          </div>
+          <div class="w-px bg-[var(--border)]"></div>
+          <div class="text-center">
+            <p class="text-xl font-bold text-[var(--accent)]"><%= bookings ? bookings.length : 0 %></p>
+            <p class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Bookings</p>
+          </div>
+          <div class="w-px bg-[var(--border)]"></div>
+          <div class="text-center">
+            <p class="text-xl font-bold text-[var(--accent)]">
+  <%= reviews ? reviews.filter(r => r.listing).length : 0 %>
+</p>
+            <p class="text-xs text-[var(--text-muted)] uppercase tracking-wider">Reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-2">
+        <a href="/listings/new"
+          class="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-sm font-semibold hover:bg-[var(--accent-hover)] hover:-translate-y-0.5 transition duration-200">
+          <i class="fa-solid fa-plus text-xs"></i> New Listing
+        </a>
+        <a href="/logout"
+          class="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] transition duration-200">
+          <i class="fa-solid fa-right-from-bracket text-xs"></i> Logout
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="flex gap-1 p-1 bg-[var(--bg-card)] border border-[var(--border)] rounded-xl mb-8 scroll-reveal">
+    <button onclick="switchTab('listings')" id="tab-listings"
+      class="tab-btn tab-active flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition duration-200">
+      <i class="fa-solid fa-house text-xs"></i>
+      My Listings
+      <span class="tab-badge"><%= listings.length %></span>
+    </button>
+    <button onclick="switchTab('bookings')" id="tab-bookings"
+      class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition duration-200">
+      <i class="fa-solid fa-calendar-check text-xs"></i>
+      My Bookings
+      <span class="tab-badge"><%= bookings ? bookings.length : 0 %></span>
+    </button>
+    <button onclick="switchTab('reviews')" id="tab-reviews"
+      class="tab-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition duration-200">
+      <i class="fa-solid fa-star text-xs"></i>
+      My Reviews
+      <span class="tab-badge"> <%= reviews ? reviews.filter(r => r.listing).length : 0 %></span>
+    </button>
+  </div>
+
+  <!-- ===== TAB: LISTINGS ===== -->
+  <div id="panel-listings">
+    <% if(listings.length > 0) { %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% listings.forEach((listing, index) => { %>
+      <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl overflow-hidden hover-lift scroll-reveal"
+        style="animation-delay: <%= index * 0.08 %>s">
+
+        <!-- Image -->
+        <div class="relative group overflow-hidden">
+          <img src="<%= listing.image.url %>" alt="<%= listing.title %>"
+            class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-xs font-semibold">
+            &#8377;<%= listing.price.toLocaleString("en-IN") %>/night
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="p-4">
+          <h3 class="text-base font-bold text-[var(--text-primary)] mb-1 truncate"><%= listing.title %></h3>
+          <p class="text-xs text-[var(--text-muted)] mb-3 flex items-center gap-1">
+            <i class="fa-solid fa-location-dot text-[var(--accent)]"></i>
+            <%= listing.location %>, <%= listing.country %>
+          </p>
+
+          <!-- Actions -->
+          <div class="flex gap-2">
+            <a href="/listings/<%= listing._id %>"
+              class="flex-1 text-center px-3 py-2 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] transition">
+              <i class="fa-solid fa-eye text-[10px] mr-1"></i> View
+            </a>
+            <a href="/listings/<%= listing._id %>/edit"
+              class="flex-1 text-center px-3 py-2 rounded-lg bg-[var(--accent-bg-sm)] border border-[var(--accent-border-sm)] text-xs font-medium text-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition">
+              <i class="fa-solid fa-pen text-[10px] mr-1"></i> Edit
+            </a>
+            <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" class="flex-1">
+              <button type="submit"
+                class="w-full px-3 py-2 rounded-lg bg-red-900/40 border border-red-800 text-xs font-medium text-red-400 hover:bg-red-800 hover:text-white transition">
+                <i class="fa-solid fa-trash text-[10px] mr-1"></i> Delete
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+
+    <% } else { %>
+    <div class="text-center py-16 scroll-reveal">
+      <div class="w-16 h-16 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center mx-auto mb-4">
+        <i class="fa-solid fa-house text-[var(--accent)] text-2xl"></i>
+      </div>
+      <h2 class="text-lg font-semibold text-[var(--text-primary)] mb-2">No Listings Yet</h2>
+      <p class="text-sm text-[var(--text-muted)] mb-6">Create your first listing to start earning.</p>
+      <a href="/listings/new"
+        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[var(--accent)] text-white text-sm font-semibold hover:bg-[var(--accent-hover)] hover:-translate-y-0.5 transition">
+        <i class="fa-solid fa-plus text-xs"></i> Add New Listing
+      </a>
+    </div>
+    <% } %>
+  </div>
+
+  <!-- ===== TAB: BOOKINGS ===== -->
+  <div id="panel-bookings" class="hidden">
+    <% if(bookings && bookings.length > 0) { %>
+    <div class="flex flex-col gap-4">
+      <% bookings.forEach((booking, index) => { %>
+      <div class="scroll-reveal bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl overflow-hidden hover-lift"
+        style="animation-delay: <%= index * 0.08 %>s">
+
+        <div class="h-0.5
+          <%= booking.status === 'confirmed' ? 'bg-green-500' :
+             booking.status === 'pending'   ? 'bg-yellow-500' :
+             booking.status === 'cancelled' ? 'bg-red-500' :
+             'bg-[var(--accent)]' %>">
+        </div>
+
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+
+          <!-- Listing image -->
+          <img src="<%= booking.listing.image.url %>" alt="<%= booking.listing.title %>"
+            class="w-full sm:w-24 h-20 object-cover rounded-xl border border-[var(--border)] flex-shrink-0" />
+
+          <!-- Info -->
+          <div class="flex-1 min-w-0">
+            <h3 class="text-base font-bold text-[var(--text-primary)] truncate"><%= booking.listing.title %></h3>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5 flex items-center gap-1">
+              <i class="fa-solid fa-location-dot text-[var(--accent)] text-[10px]"></i>
+              <%= booking.listing.location %>, <%= booking.listing.country %>
+            </p>
+            <div class="flex flex-wrap gap-3 mt-2">
+              <span class="text-xs text-[var(--text-muted)]">
+                <i class="fa-solid fa-calendar text-[var(--accent)] text-[10px] mr-1"></i>
+                <%= booking.checkIn.toDateString() %> → <%= booking.checkOut.toDateString() %>
+              </span>
+              <span class="text-xs text-[var(--text-muted)]">
+                <i class="fa-solid fa-users text-[var(--accent)] text-[10px] mr-1"></i>
+                <%= booking.guests %> guests
+              </span>
+            </div>
+          </div>
+
+          <!-- Right side -->
+          <div class="flex sm:flex-col items-center sm:items-end gap-3 flex-shrink-0">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold
+              <%= booking.status === 'confirmed' ? 'bg-green-900/40 border border-green-700 text-green-400' :
+                 booking.status === 'pending'   ? 'bg-yellow-900/40 border border-yellow-700 text-yellow-400' :
+                 booking.status === 'cancelled' ? 'bg-red-900/40 border border-red-800 text-red-400' :
+                 'bg-[var(--accent-bg-sm)] border border-[var(--accent-border-sm)] text-[var(--accent)]' %>">
+              <%= booking.status.charAt(0).toUpperCase() + booking.status.slice(1) %>
+            </span>
+            <p class="text-base font-bold text-[var(--accent)]">&#8377;<%= booking.totalPrice.toLocaleString("en-IN") %></p>
+            <a href="/bookings/<%= booking._id %>"
+              class="text-xs flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--accent)] transition">
+              Details <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+      <% }) %>
+    </div>
+
+    <% } else { %>
+    <div class="text-center py-16 scroll-reveal">
+      <div class="w-16 h-16 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center mx-auto mb-4">
+        <i class="fa-solid fa-calendar text-[var(--accent)] text-2xl"></i>
+      </div>
+      <h2 class="text-lg font-semibold text-[var(--text-primary)] mb-2">No Bookings Yet</h2>
+      <p class="text-sm text-[var(--text-muted)] mb-6">Browse listings and make your first booking.</p>
+      <a href="/listings"
+        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[var(--accent)] text-white text-sm font-semibold hover:bg-[var(--accent-hover)] hover:-translate-y-0.5 transition">
+        <i class="fa-solid fa-magnifying-glass text-xs"></i> Browse Listings
+      </a>
+    </div>
+    <% } %>
+  </div>
+
+<!-- ===== TAB: REVIEWS ===== -->
+<div id="panel-reviews" class="hidden">
+  <% const validReviews = reviews ? reviews.filter(r => r.listing) : []; %>
+  <% if(validReviews.length > 0) { %>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <% validReviews.forEach((review, index) => { %>
+    <div class="scroll-reveal review-card bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col gap-3"
+      style="animation-delay: <%= index * 0.08 %>s">
+
+      <!-- Listing name -->
+      <a href="/listings/<%= review.listing._id %>"
+        class="text-sm font-semibold text-[var(--accent)] hover:underline flex items-center gap-1">
+        <i class="fa-solid fa-house text-xs"></i>
+        <%= review.listing.title %>
+      </a>
+
+      <!-- Stars -->
+      <div class="flex gap-0.5">
+        <% for(let i = 1; i <= 5; i++) { %>
+        <i class="fa-solid fa-star text-sm <%= i <= review.rating ? 'text-yellow-400' : 'text-[var(--border-light)]' %>"></i>
+        <% } %>
+      </div>
+
+      <!-- Comment -->
+      <p class="text-sm text-[var(--text-secondary)] leading-relaxed"><%= review.comment %></p>
+
+      <!-- Delete -->
+      <form action="/listings/<%= review.listing._id %>/review/<%= review._id %>?_method=delete" method="post" class="mt-auto">
+        <button type="submit"
+          class="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 transition">
+          <i class="fa-solid fa-trash text-[10px]"></i> Delete Review
+        </button>
+      </form>
+
+    </div>
+    <% }) %>
+  </div>
+
+  <% } else { %>
+  <div class="text-center py-16 scroll-reveal">
+    <div class="w-16 h-16 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center mx-auto mb-4">
+      <i class="fa-solid fa-star text-[var(--accent)] text-2xl"></i>
+    </div>
+    <h2 class="text-lg font-semibold text-[var(--text-primary)] mb-2">No Reviews Yet</h2>
+    <p class="text-sm text-[var(--text-muted)] mb-6">Stay somewhere and leave your first review.</p>
+    <a href="/listings"
+      class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[var(--accent)] text-white text-sm font-semibold hover:bg-[var(--accent-hover)] hover:-translate-y-0.5 transition">
+      <i class="fa-solid fa-magnifying-glass text-xs"></i> Browse Listings
+    </a>
+  </div>
+  <% } %>
+</div>
+
+</div>
+
+<script>
+  // ===== SCROLL REVEAL =====
+  const scrollElements = document.querySelectorAll(".scroll-reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  scrollElements.forEach((el) => observer.observe(el));
+
+  // ===== TAB SWITCHING =====
+  function switchTab(tab) {
+    // Hide all panels
+    ["listings", "bookings", "reviews"].forEach((t) => {
+      document.getElementById(`panel-${t}`).classList.add("hidden");
+      document.getElementById(`tab-${t}`).classList.remove("tab-active");
+    });
+
+    // Show selected panel
+    document.getElementById(`panel-${tab}`).classList.remove("hidden");
+    document.getElementById(`tab-${tab}`).classList.add("tab-active");
+
+    // Re-trigger scroll reveal for newly visible elements
+    document.querySelectorAll(`#panel-${tab} .scroll-reveal`).forEach((el) => {
+      el.classList.remove("revealed");
+      setTimeout(() => observer.observe(el), 50);
+    });
+  }
+</script>

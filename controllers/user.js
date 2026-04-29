@@ -15,7 +15,7 @@ module.exports.signup = async (req, res, next) => {
       if (err) {
         return next(err);
       }
-      req.flash("success", "Welcome to Air-BNB"); // signedup + loggedin.
+      req.flash("success", "Welcome to WanderLust"); // signedup + loggedin.
       res.redirect("/listings");
     });
   } catch (e) {
@@ -30,7 +30,7 @@ module.exports.loginForm = (req, res) => {
 };
 
 module.exports.loginRes = async (req, res) => {
-  req.flash("success", "Welcome to Air-BNB");
+  req.flash("success", "Welcome to WanderLust");
   if (res.locals.redirectUrl) {
     res.redirect(res.locals.redirectUrl);
   } else {

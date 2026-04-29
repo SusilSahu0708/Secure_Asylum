@@ -20,7 +20,7 @@ const init = async () => {
   await Listing.deleteMany({});
   initData.data = initData.data.map((obj) => ({
     ...obj,
-    owner: "695ef538c31fabd8a39665b3",
+    owner: "69e09f8fc23a8a1160e5e76b",
   }));
   await Listing.insertMany(initData.data);
   console.log("Data reinitialized.");

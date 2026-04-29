@@ -35,14 +35,17 @@
                 <a href="/listings" class="nav-item">
                     <i class="fa-solid fa-layer-group text-xs"></i> Listings
                 </a>
-                <a href="/listings/new" class="nav-item">
+                <!-- <a href="/listings/new" class="nav-item">
                     <i class="fa-solid fa-plus text-xs"></i> Add Listing
-                </a>
+                </a> -->
                 <a href="/about" class="nav-item">
                     <i class="fa-solid fa-circle-info text-xs"></i> About
                 </a>
                 <a href="/contact" class="nav-item">
                     <i class="fa-solid fa-envelope text-xs"></i> Contact
+                </a>
+                <a href="/bookings" class="nav-item">
+                    <i class="fa-solid fa-calendar-check text-xs"></i> My Bookings
                 </a>
             </div>
 
@@ -66,8 +69,8 @@
                         <div class="w-6 h-6 rounded-full bg-[var(--accent-bg-md)] border border-[var(--accent-border-sm)] flex items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-user text-[var(--accent)] text-[10px]"></i>
                         </div>
-                        <span class="text-xs font-medium text-[var(--text-primary)] block max-w-[100px] truncate">
-              <%= currUser.username %>
+                        <span class="text-xs font-medium text-[var(--text-primary)] block max-w-[100px] truncate" ><a href="http://localhost:7070/listings/my">
+              <%= currUser.username %></a>
             </span>
                     </div>
                     <a href="/logout" class="nav-item-outline">

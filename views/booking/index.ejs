@@ -1,0 +1,164 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="max-w-5xl mx-auto px-4 py-10">
+
+  <!-- Header -->
+  <div class="mb-10 fade-up">
+    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4 pulse-ring">
+      <i class="fa-solid fa-calendar-check text-[var(--accent)] text-lg"></i>
+    </div>
+    <h1 class="text-3xl font-bold text-[var(--text-primary)] tracking-tight"><%= title %></h1>
+    <p class="text-sm text-[var(--text-muted)] mt-1">
+      <%= bookings.length %> booking<%= bookings.length !== 1 ? "s" : "" %> found
+    </p>
+  </div>
+
+  <!-- Empty State -->
+  <% if(bookings.length === 0) { %>
+  <div class="flex flex-col items-center justify-center py-24 gap-4 text-center scroll-reveal">
+    <div class="w-16 h-16 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
+      <i class="fa-regular fa-calendar-xmark text-[var(--accent)] text-2xl"></i>
+    </div>
+    <h3 class="text-lg font-semibold text-[var(--text-primary)]">No bookings yet</h3>
+    <p class="text-sm text-[var(--text-muted)]">Bookings will appear here once made.</p>
+    <a href="/listings"
+      class="mt-2 flex items-center gap-2 px-5 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition duration-200 hover:-translate-y-0.5">
+      <i class="fa-solid fa-magnifying-glass text-xs"></i>
+      Browse Listings
+    </a>
+  </div>
+
+  <% } else { %>
+
+  <!-- Bookings List -->
+  <div class="flex flex-col gap-5">
+    <% bookings.forEach((booking, index) => { %>
+
+    <div class="scroll-reveal bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl overflow-hidden hover-lift"
+      style="animation-delay: <%= index * 0.08 %>s">
+
+      <!-- Top accent line based on status -->
+      <div class="h-0.5 w-full
+        <%= booking.status === 'confirmed' ? 'bg-green-500' :
+           booking.status === 'pending'   ? 'bg-yellow-500' :
+           booking.status === 'cancelled' ? 'bg-red-500' :
+           'bg-[var(--accent)]' %>">
+      </div>
+
+      <div class="p-6">
+
+        <!-- Top Row: Title + Status -->
+        <div class="flex items-start justify-between gap-4 mb-5">
+          <div>
+            <% if(title === "Listing Bookings") { %>
+              <h2 class="text-lg font-bold text-[var(--text-primary)]">
+                <i class="fa-solid fa-user text-[var(--accent)] text-xs mr-1"></i>
+                <%= booking.guest.username %>'s Booking
+              </h2>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                <i class="fa-solid fa-location-dot text-[var(--accent)] text-xs mr-1"></i>
+                <%= listing.title %>
+              </p>
+            <% } else { %>
+              <h2 class="text-lg font-bold text-[var(--text-primary)]">
+                <%= booking.listing.title %>
+              </h2>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">
+                <i class="fa-solid fa-user text-[var(--accent)] text-xs mr-1"></i>
+                Hosted by <%= booking.listing.owner.username %>
+              </p>
+            <% } %>
+          </div>
+
+          <!-- Status Badge -->
+          <span class="flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold
+            <%= booking.status === 'confirmed' ? 'bg-green-900/40 border border-green-700 text-green-400' :
+               booking.status === 'pending'   ? 'bg-yellow-900/40 border border-yellow-700 text-yellow-400' :
+               booking.status === 'cancelled' ? 'bg-red-900/40 border border-red-700 text-red-400' :
+               'bg-[var(--accent-bg-sm)] border border-[var(--accent-border-sm)] text-[var(--accent)]' %>">
+            <i class="fa-solid
+              <%= booking.status === 'confirmed' ? 'fa-circle-check' :
+                 booking.status === 'pending'   ? 'fa-clock' :
+                 booking.status === 'cancelled' ? 'fa-circle-xmark' :
+                 'fa-circle-info' %> text-[10px] mr-1"></i>
+            <%= booking.status.charAt(0).toUpperCase() + booking.status.slice(1) %>
+          </span>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+
+  <div class="bg-[var(--bg-elevated)] border border-[var(--border)] rounded-xl p-4">
+    <p class="text-xs text-[var(--text-muted)] mb-1 flex items-center gap-1">
+      <i class="fa-solid fa-calendar text-[var(--accent)] text-[10px]"></i>
+      Check In
+    </p>
+    <p class="text-sm font-semibold text-[var(--text-primary)]">
+      <%= booking.checkIn.toDateString() %>
+    </p>
+  </div>
+
+  <div class="bg-[var(--bg-elevated)] border border-[var(--border)] rounded-xl p-4">
+    <p class="text-xs text-[var(--text-muted)] mb-1 flex items-center gap-1">
+      <i class="fa-solid fa-calendar-check text-[var(--accent)] text-[10px]"></i>
+      Check Out
+    </p>
+    <p class="text-sm font-semibold text-[var(--text-primary)]">
+      <%= booking.checkOut.toDateString() %>
+    </p>
+  </div>
+
+  <div class="bg-[var(--bg-elevated)] border border-[var(--border)] rounded-xl p-4">
+    <p class="text-xs text-[var(--text-muted)] mb-1 flex items-center gap-1">
+      <i class="fa-solid fa-users text-[var(--accent)] text-[10px]"></i>
+      Guests
+    </p>
+    <p class="text-sm font-semibold text-[var(--text-primary)]">
+      <%= booking.guests %>
+    </p>
+  </div>
+
+  <div class="bg-[var(--bg-elevated)] border border-[var(--border)] rounded-xl p-4">
+    <p class="text-xs text-[var(--text-muted)] mb-1 flex items-center gap-1">
+      <i class="fa-solid fa-indian-rupee-sign text-[var(--accent)] text-[10px]"></i>
+      Total
+    </p>
+    <p class="text-sm font-bold text-[var(--accent)]">
+      &#8377; <%= booking.totalPrice.toLocaleString("en-IN") %>
+    </p>
+  </div>
+
+</div>
+
+        <!-- Bottom Row: View Details -->
+        <div class="flex justify-end">
+          <a href="/bookings/<%= booking._id %>"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition duration-200 hover:-translate-y-0.5">
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+            View Details
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <% }) %>
+  </div>
+
+  <% } %>
+
+</div>
+
+<script>
+  // ===== SCROLL REVEAL =====
+  const scrollElements = document.querySelectorAll(".scroll-reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  scrollElements.forEach((el) => observer.observe(el));
+</script>

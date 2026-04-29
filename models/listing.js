@@ -12,8 +12,8 @@ const listingSchema = new Schema({
     // required: true,
   },
   image: {
-    url : String,
-    filename : String,
+    url: String,
+    filename: String,
   },
   price: {
     type: Number,
@@ -26,6 +26,25 @@ const listingSchema = new Schema({
   country: {
     type: String,
     // required: true,
+  },
+  category: {
+    type: String,
+    enum: [
+      "Trending",
+      "Swimming Pool",
+      "Mountain",
+      "Arctic",
+      "Beach",
+      "Mountain Cities",
+      "Camping",
+      "Adventure",
+    ],
+  },
+  latitude: {
+    type: Number,
+  },
+  longitude: {
+    type: Number,
   },
   reviews: [
     {

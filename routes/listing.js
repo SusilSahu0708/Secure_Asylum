@@ -16,7 +16,7 @@ router.route("/").get(wrapAsync(listingController.index)).post(
   isLoggedIn, //if req. sent through postman.
   upload.single("image"),
   listingValidation,
-  wrapAsync(listingController.addList)
+  wrapAsync(listingController.addList),
 );
 // .post(upload.single("image"), (req, res) => {
 //   res.send(req.file);
@@ -24,6 +24,9 @@ router.route("/").get(wrapAsync(listingController.index)).post(
 
 // ! Create route (get form and post to the listings.) :
 router.get("/new", isLoggedIn, listingController.getForm);
+
+// ! owner dashboard route
+router.get("/my", isLoggedIn, wrapAsync(listingController.myListings));
 
 router
   .route("/:id")
@@ -33,7 +36,7 @@ router
     isOwner,
     upload.single("image"),
     listingValidation,
-    wrapAsync(listingController.updateList)
+    wrapAsync(listingController.updateList),
   )
   .delete(isLoggedIn, isOwner, wrapAsync(listingController.deleteList));
 
@@ -56,7 +59,7 @@ router.get(
   "/:id/edit",
   isLoggedIn,
   isOwner,
-  wrapAsync(listingController.editList)
+  wrapAsync(listingController.editList),
 );
 
 // ! Update route :
