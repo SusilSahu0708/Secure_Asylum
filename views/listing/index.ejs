@@ -1,7 +1,42 @@
 <% layout("/layouts/boilerplate") %>
 
+<style>
+    .filter {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        border: 2px solid #06b6d4;
+        background:transparent;
+        border-radius: 25px; 
+        text-align: center;
+        opacity: .6;
+        padding: 2px 5px;
+    }
+    .filter:hover {
+        opacity: 1;
+        cursor: pointer;
+    }
+    .filter p {
+        font-size: .7rem;
+    }
+   .gst-btn {
+    background-color: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: 5px;
+    padding: .2rem 1rem;
+    margin-left: 1rem;
+   }
+   .gst-btn:hover {
+    background-color: var(--accent-hover);
+   }
+   .gst-price {
+   }
+    
+</style>
+
 <!-- Header -->
-<div class="flex items-center justify-between max-w-7xl mx-auto px-4 py-8">
+<div class="flex items-center justify-between max-w-7xl mx-auto px-4 pb-1 pt-5">
     <div>
         <h2 class="text-2xl font-bold text-[var(--text-primary)] tracking-tight">Explore Stays</h2>
         <p class="text-sm text-[var(--text-muted)] mt-1">
@@ -12,6 +47,52 @@
         <i class="fa-solid fa-plus text-xs"></i>
         Add Listing
     </a>
+</div>
+
+<!-- FILTER -->
+<div class="flex items-center flex-wrap gap-2 py-3">
+
+    <!-- Clear Filter Pill (NEW) -->
+  <div class="pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sky-500/25 bg-blue-950/50 text-sky-300/70 text-xs cursor-pointer transition-all duration-200 hover:bg-blue-900/75 hover:border-sky-400/60 hover:text-sky-200 <%= !selectedCategory ? 'active' : '' %>" data-category="">
+    <i class="fa-solid fa-xmark text-xs"></i>
+    <span>Clear Filter</span>
+  </div>
+
+  <div class="pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sky-500/25 bg-blue-950/50 text-sky-300/70 text-xs cursor-pointer transition-all duration-200 hover:bg-blue-900/75 hover:border-sky-400/60 hover:text-sky-200 <%= selectedCategory === 'Trending' ? 'active' : '' %>" data-category="Trending">
+    <i class="fa-solid fa-fire text-xs"></i>
+    <span>Trending</span>
+  </div>
+
+  <div class="pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sky-500/25 bg-blue-950/50 text-sky-300/70 text-xs cursor-pointer transition-all duration-200 hover:bg-blue-900/75 hover:border-sky-400/60 hover:text-sky-200 <%= selectedCategory === 'Swimming Pool' ? 'active' : '' %>" data-category="Swimming Pool">
+    <i class="fa-solid fa-person-swimming text-xs"></i>
+    <span>Swimming Pool</span>
+  </div>
+
+    <div class="pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sky-500/25 bg-blue-950/50 text-sky-300/70 text-xs cursor-pointer transition-all duration-200 hover:bg-blue-900/75 hover:border-sky-400/60 hover:text-sky-200 <%= selectedCategory === 'Mountain' ? 'active' : '' %>" data-category="Mountain">
+    <i class="fa-solid fa-mountain-sun text-xs"></i>
+    <span>Mountain</span>
+  </div>
+
+   <div class="pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sky-500/25 bg-blue-950/50 text-sky-300/70 text-xs cursor-pointer transition-all duration-200 hover:bg-blue-900/75 hover:border-sky-400/60 hover:text-sky-200 <%= selectedCategory === 'Arctic' ? 'active' : '' %>" data-category="Arctic">
+    <i class="fa-regular fa-snowflake text-xs"></i>
+    <span>Arctic</span>
+  </div>
+
+    <div class="pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sky-500/25 bg-blue-950/50 text-sky-300/70 text-xs cursor-pointer transition-all duration-200 hover:bg-blue-900/75 hover:border-sky-400/60 hover:text-sky-200 <%= selectedCategory === 'Beach' ? 'active' : '' %>" data-category="Beach">
+    <i class="fa-solid fa-umbrella-beach text-xs"></i>
+    <span>Beach</span>
+  </div>
+
+   <div class="pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sky-500/25 bg-blue-950/50 text-sky-300/70 text-xs cursor-pointer transition-all duration-200 hover:bg-blue-900/75 hover:border-sky-400/60 hover:text-sky-200 <%= selectedCategory === 'Camping' ? 'active' : '' %>" data-category="Camping">
+    <i class="fa-solid fa-campground text-xs"></i>
+    <span>Camping</span>
+  </div>
+
+    <div class="pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sky-500/25 bg-blue-950/50 text-sky-300/70 text-xs cursor-pointer transition-all duration-200 hover:bg-blue-900/75 hover:border-sky-400/60 hover:text-sky-200 <%= selectedCategory === 'Adventure' ? 'active' : '' %>" data-category="Adventure">
+    <i class="fa-solid fa-person-hiking text-xs"></i>
+    <span>Adventure</span>
+  </div>
+
 </div>
 
 <!-- Grid -->
@@ -45,9 +126,9 @@
                         </p>
                     <% } %>
 
-                    <div class="flex items-center justify-between mt-2 pt-2 border-t border-[var(--border)]">
-                        <span class="text-xs text-[var(--text-muted)]">per night</span>
-                        <span class="text-sm font-bold text-[var(--text-primary)]">&#8377;<%= listing.price.toLocaleString("en-IN") %></span>
+                 <div class="flex items-center justify-between mt-2 pt-2 border-t border-[var(--border)]">
+                        <span class="text-xs text-[var(--text-muted)]">Hosted by</span>
+                        <span class="text-sm font-bold text-[var(--text-primary)]">@&nbsp;<%= listing.owner.username %></span>
                     </div>
                 </div>
 
@@ -71,3 +152,27 @@
     <% } %>
 
 </div>
+
+<script>
+  // Select all filter pills
+  const pills = document.querySelectorAll('.pill');
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const category = pill.getAttribute('data-category');
+      // Redirect to the filtered URL (page reload)
+      window.location.href = `/listings?category=${encodeURIComponent(category)}`;
+    });
+  });
+
+  // Optional: Add styles for active pill (extend your existing CSS)
+  const style = document.createElement('style');
+  style.textContent = `
+    .pill.active {
+      background-color: #0ea5e9; /* Tailwind blue-500 equivalent */
+      border-color: #0ea5e9;
+      color: white;
+    }
+  `;
+  document.head.appendChild(style);
+</script>

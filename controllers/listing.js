@@ -1,13 +1,27 @@
 const Listing = require("../models/listing.js");
+const Booking = require("../models/booking.js");
+const Review  = require("../models/review.js");
 const mongoose = require("mongoose");
+const ExpressError = require("../utils/ExpressError.js");
 
 module.exports.index = async (req, res) => {
   const msg = req.query.msg;
-  await Listing.find()
+  const { category } = req.query; // NEW: Extract category from query params
+
+  let query = {}; // Base query object
+  if (category) {
+    query.category = category; // Add filter if category is provided
+  }
+
+  await Listing.find(query) // Use the query object for filtering
+    .populate("owner")
     .then((data) => {
-      // console.log(data);
       let listings = data;
-      res.render("./listing/index.ejs", { listings, msg });
+      res.render("./listing/index.ejs", {
+        listings,
+        msg,
+        selectedCategory: category || null,
+      }); // Pass selectedCategory to the view for highlighting
     })
     .catch((err) => {
       console.log(err);
@@ -21,7 +35,16 @@ module.exports.getForm = (req, res) => {
 module.exports.addList = async (req, res, next) => {
   let url = req.file.path;
   let filename = req.file.filename;
-  let { title, description, price, location, country } = req.body;
+  let {
+    title,
+    description,
+    price,
+    location,
+    country,
+    latitude,
+    longitude,
+    category,
+  } = req.body;
 
   await Listing.insertOne({
     title: title,
@@ -30,6 +53,9 @@ module.exports.addList = async (req, res, next) => {
     price: price,
     location: location,
     country: country,
+    category: category,
+    latitude: parseFloat(latitude) || 28.61,
+    longitude: parseFloat(longitude) || 77.21,
     owner: req.user._id,
   });
 
@@ -72,18 +98,8 @@ module.exports.editList = async (req, res) => {
 module.exports.updateList = async (req, res) => {
   let { id } = req.params;
 
-  // let url = req.file.path;
-  // let filename = req.file.filename;
-
-  let { title, description, price, location, country } = req.body;
-  await Listing.findByIdAndUpdate(id, {
-    title: title,
-    description: description,
-    // image: image.url,
-    price: price,
-    location: location,
-    country: country,
-  });
+  let { title, description, price, location, country, latitude, longitude } =
+    req.body;
 
   if (typeof req.file !== "undefined") {
     let url = req.file.path;
@@ -95,10 +111,21 @@ module.exports.updateList = async (req, res) => {
       price: price,
       location: location,
       country: country,
+      latitude: parseFloat(latitude) || 28.61,
+      longitude: parseFloat(longitude) || 77.21,
+    });
+  } else {
+    await Listing.findByIdAndUpdate(id, {
+      title: title,
+      description: description,
+      price: price,
+      location: location,
+      country: country,
+      latitude: parseFloat(latitude) || 28.61,
+      longitude: parseFloat(longitude) || 77.21,
     });
   }
 
-  // let msg = "Updated successfully";
   req.flash("success", "Listing Updated");
   res.redirect(`/listings/${id}`);
 };
@@ -106,9 +133,27 @@ module.exports.updateList = async (req, res) => {
 module.exports.deleteList = async (req, res) => {
   let { id } = req.params;
   await Listing.findByIdAndDelete(id);
-  // res.redirect("/listings");
 
-  // let msg = "Deleted successfully";
   req.flash("success", "Listing Deleted");
   res.redirect(`/listings`);
+};
+
+// Owner dashboard route.
+module.exports.myListings = async (req, res) => {
+  const listings = await Listing.find({ owner: req.user._id });
+
+  // Bookings made BY the current user (as a guest)
+  const bookings = await Booking.find({ guest: req.user._id })
+    .populate({
+      path: "listing",
+      populate: { path: "owner" },
+    })
+    .sort({ createdAt: -1 });
+
+  // Reviews written BY the current user
+  const reviews = await Review.find({ author: req.user._id })
+    .populate("listing")
+    .sort({ createdAt: -1 });
+
+  res.render("./listing/owner.ejs", { listings, bookings, reviews });
 };

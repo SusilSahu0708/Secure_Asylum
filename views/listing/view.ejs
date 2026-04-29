@@ -25,7 +25,7 @@
                 </div>
                 <div>
                     <p class="text-xs text-[var(--text-muted)]">Hosted by</p>
-                    <p class="text-sm font-semibold text-[var(--text-primary)]">@<%= data.owner.username %></p>
+                    <p class="text-sm font-semibold text-[var(--text-primary)]"> @<%= data.owner.username %></p>
                 </div>
             </div>
 
@@ -69,6 +69,42 @@
         </h3>
         <div id="map" class="rounded-2xl border border-[var(--border)] overflow-hidden show-map"></div>
     </div>
+
+    <script>
+  const mapElement = document.getElementById("map");
+  if (mapElement) {
+    const lat = <%= data.latitude  %>;
+    const lng = <%= data.longitude %>;
+    
+    const map = L.map("map").setView([lat, lng], 13);
+    
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+    
+     var greenIcon = new L.Icon({
+  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 35],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41]
+}); 
+
+
+L.circle([lat, lng], {
+  color: 'green',
+  fillColor: '#DC143C',
+  fillOpacity: .4,
+  radius: 1000  // radius in meters
+}).addTo(map);
+
+    L.marker([lat, lng], {icon : greenIcon}).addTo(map)
+      .bindPopup("<b><%= data.location %></b><br/><%= data.country %>")
+      .openPopup();
+  }
+</script>
 
     <hr class="border-[var(--border)] mb-8" />
 
@@ -168,6 +204,97 @@
             </div>
         </div>
     <% } %>
+
+    <!-- ! Booking Listing -->
+  <% if(currUser && !data.owner._id.equals(currUser._id)) { %>
+<div class="mt-8 scroll-reveal">
+  <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl overflow-hidden contact-form-card">
+
+    <!-- Header -->
+    <div class="px-6 pt-6 pb-4 border-b border-[var(--border)] flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center pulse-ring">
+        <i class="fa-solid fa-calendar-plus text-[var(--accent)]"></i>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">Book this Place</h2>
+        <p class="text-xs text-[var(--text-muted)]">Fill in your details to request a booking</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form action="/bookings/listings/<%= data._id %>/book" method="POST" class="p-6 flex flex-col gap-5">
+
+      <!-- Check In & Check Out -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <div class="flex flex-col gap-1.5 input-group">
+          <label class="text-sm font-medium text-[var(--text-secondary)] flex items-center gap-1.5">
+            <i class="fa-solid fa-calendar text-[var(--accent)] text-xs"></i>
+            Check In
+          </label>
+          <input
+            type="date"
+            name="checkIn"
+            required
+            class="auth-input"
+            style="padding-left: 1rem; color-scheme: dark;"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1.5 input-group">
+          <label class="text-sm font-medium text-[var(--text-secondary)] flex items-center gap-1.5">
+            <i class="fa-solid fa-calendar-check text-[var(--accent)] text-xs"></i>
+            Check Out
+          </label>
+          <input
+            type="date"
+            name="checkOut"
+            required
+            class="auth-input"
+            style="padding-left: 1rem; color-scheme: dark;"
+          />
+        </div>
+
+      </div>
+
+      <!-- Guests -->
+      <div class="flex flex-col gap-1.5 input-group">
+        <label class="text-sm font-medium text-[var(--text-secondary)] flex items-center gap-1.5">
+          <i class="fa-solid fa-users text-[var(--accent)] text-xs"></i>
+          Number of Guests
+        </label>
+        <div class="relative">
+          <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"></i>
+          <input
+            type="number"
+            name="guests"
+            min="1"
+            placeholder="1"
+            required
+            class="auth-input"
+          />
+        </div>
+      </div>
+
+      <!-- Price breakdown hint -->
+      <div class="flex items-center gap-2 px-4 py-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
+        <i class="fa-solid fa-indian-rupee-sign text-[var(--accent)] text-sm"></i>
+        <p class="text-xs text-[var(--text-muted)]">
+          Price: <span class="text-[var(--text-primary)] font-semibold">&#8377;<%= data.price.toLocaleString("en-IN") %></span> / night &nbsp;·&nbsp; Total calculated on confirmation
+        </p>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="auth-btn">
+        <i class="fa-solid fa-paper-plane text-xs"></i>
+        Request to Book
+      </button>
+
+    </form>
+  </div>
+</div>
+<% } %>
+
 
 </div>
 

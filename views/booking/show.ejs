@@ -1,0 +1,192 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="max-w-4xl mx-auto px-4 py-10">
+
+  <!-- Header -->
+  <div class="mb-8 fade-up">
+    <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4 pulse-ring">
+      <i class="fa-solid fa-receipt text-[var(--accent)] text-lg"></i>
+    </div>
+    <h1 class="text-3xl font-bold text-[var(--text-primary)] tracking-tight">Booking Details</h1>
+    <p class="text-sm text-[var(--text-muted)] mt-1">
+      Booking ID: <span class="font-mono text-[var(--accent)]">#<%= booking._id.toString().slice(-8).toUpperCase() %></span>
+    </p>
+  </div>
+
+  <!-- Main Card -->
+  <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl overflow-hidden scroll-reveal">
+
+    <!-- Status bar at top -->
+    <div class="h-1 w-full
+      <%= booking.status === 'confirmed' ? 'bg-green-500' :
+         booking.status === 'pending'   ? 'bg-yellow-500' :
+         booking.status === 'cancelled' ? 'bg-red-500' :
+         'bg-[var(--accent)]' %>">
+    </div>
+
+    <div class="p-6 md:p-8">
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Left: Property -->
+        <div class="scroll-reveal" style="animation-delay: 0.1s">
+          <h2 class="text-sm font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-house text-[var(--accent)]"></i> Property
+          </h2>
+
+          <!-- Image -->
+          <div class="rounded-xl overflow-hidden border border-[var(--border)] mb-4 group">
+            <img
+              src="<%= booking.listing.image.url %>"
+              alt="<%= booking.listing.title %>"
+              class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+
+          <h3 class="text-lg font-bold text-[var(--text-primary)] mb-1"><%= booking.listing.title %></h3>
+          <p class="text-sm text-[var(--text-muted)] flex items-center gap-1">
+            <i class="fa-solid fa-location-dot text-[var(--accent)] text-xs"></i>
+            <%= booking.listing.location %>, <%= booking.listing.country %>
+          </p>
+
+          <a href="/listings/<%= booking.listing._id %>"
+            class="mt-4 inline-flex items-center gap-2 text-xs text-[var(--accent)] hover:underline">
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            View full listing
+          </a>
+        </div>
+
+        <!-- Right: Booking Info -->
+        <div class="scroll-reveal" style="animation-delay: 0.2s">
+          <h2 class="text-sm font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-[var(--accent)]"></i> Booking Information
+          </h2>
+
+          <div class="flex flex-col gap-3">
+
+            <!-- Guest -->
+            <div class="flex items-center justify-between py-2.5 border-b border-[var(--border)]">
+              <span class="text-sm text-[var(--text-muted)] flex items-center gap-2">
+                <i class="fa-solid fa-user text-[var(--accent)] text-xs w-3"></i> Guest
+              </span>
+              <span class="text-sm font-semibold text-[var(--text-primary)]">@<%= booking.guest.username %></span>
+            </div>
+
+            <!-- Check In -->
+            <div class="flex items-center justify-between py-2.5 border-b border-[var(--border)]">
+              <span class="text-sm text-[var(--text-muted)] flex items-center gap-2">
+                <i class="fa-solid fa-calendar text-[var(--accent)] text-xs w-3"></i> Check In
+              </span>
+              <span class="text-sm font-semibold text-[var(--text-primary)]"><%= booking.checkIn.toDateString() %></span>
+            </div>
+
+            <!-- Check Out -->
+            <div class="flex items-center justify-between py-2.5 border-b border-[var(--border)]">
+              <span class="text-sm text-[var(--text-muted)] flex items-center gap-2">
+                <i class="fa-solid fa-calendar-check text-[var(--accent)] text-xs w-3"></i> Check Out
+              </span>
+              <span class="text-sm font-semibold text-[var(--text-primary)]"><%= booking.checkOut.toDateString() %></span>
+            </div>
+
+            <!-- Guests -->
+            <div class="flex items-center justify-between py-2.5 border-b border-[var(--border)]">
+              <span class="text-sm text-[var(--text-muted)] flex items-center gap-2">
+                <i class="fa-solid fa-users text-[var(--accent)] text-xs w-3"></i> Guests
+              </span>
+              <span class="text-sm font-semibold text-[var(--text-primary)]"><%= booking.guests %></span>
+            </div>
+
+            <!-- Status -->
+            <div class="flex items-center justify-between py-2.5 border-b border-[var(--border)]">
+              <span class="text-sm text-[var(--text-muted)] flex items-center gap-2">
+                <i class="fa-solid fa-circle-dot text-[var(--accent)] text-xs w-3"></i> Status
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold
+                <%= booking.status === 'confirmed' ? 'bg-green-900/40 border border-green-700 text-green-400' :
+                   booking.status === 'pending'   ? 'bg-yellow-900/40 border border-yellow-700 text-yellow-400' :
+                   booking.status === 'cancelled' ? 'bg-red-900/40 border border-red-700 text-red-400' :
+                   'bg-[var(--accent-bg-sm)] border border-[var(--accent-border-sm)] text-[var(--accent)]' %>">
+                <i class="fa-solid
+                  <%= booking.status === 'confirmed' ? 'fa-circle-check' :
+                     booking.status === 'pending'   ? 'fa-clock' :
+                     booking.status === 'cancelled' ? 'fa-circle-xmark' :
+                     'fa-circle-info' %> text-[10px] mr-1"></i>
+                <%= booking.status.charAt(0).toUpperCase() + booking.status.slice(1) %>
+              </span>
+            </div>
+
+            <!-- Total Price -->
+            <div class="flex items-center justify-between pt-3 mt-1">
+              <span class="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
+                <i class="fa-solid fa-indian-rupee-sign text-[var(--accent)] text-xs w-3"></i> Total Price
+              </span>
+              <span class="text-xl font-bold text-[var(--accent)]">
+                &#8377; <%= booking.totalPrice.toLocaleString("en-IN") %>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-8 pt-6 border-t border-[var(--border)] flex flex-wrap gap-3 scroll-reveal" style="animation-delay: 0.3s">
+
+        <!-- Guest: Cancel -->
+        <% if(booking.guest._id.equals(currUser._id) && booking.status === 'pending') { %>
+        <form method="POST" action="/bookings/<%= booking._id %>/cancel">
+          
+          <button type="submit"
+            class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-900/40 border border-red-800 text-sm font-semibold text-red-400 hover:bg-red-800 hover:text-white transition duration-200 hover:-translate-y-0.5">
+            <i class="fa-solid fa-xmark text-xs"></i>
+            Cancel Booking
+          </button>
+        </form>
+        <% } %>
+
+        
+        <!-- Owner: Confirm / Reject -->
+  <% if (booking.listing.owner.equals(currUser._id) && booking.status === 'pending') { %>
+    <form method="POST" action="/bookings/<%= booking._id %>/status">
+      <input type="hidden" name="status" value="confirmed">
+      <button type="submit"
+        class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-green-900/40 border border-green-700 text-sm font-semibold text-green-400 hover:bg-green-700 hover:text-white transition duration-200 hover:-translate-y-0.5">
+        <i class="fa-solid fa-check text-xs"></i>
+        Confirm Booking
+      </button>
+    </form>
+
+    <form method="POST" action="/bookings/<%= booking._id %>/status">
+      <input type="hidden" name="status" value="cancelled">
+      <button type="submit"
+        class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-900/40 border border-red-800 text-sm font-semibold text-red-400 hover:bg-red-800 hover:text-white transition duration-200 hover:-translate-y-0.5">
+        <i class="fa-solid fa-xmark text-xs"></i>
+        Reject Booking
+      </button>
+    </form>
+  <% } %>
+
+        <!-- Back to Listing -->
+        <a href="/listings/<%= booking.listing._id %>"
+          class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] transition duration-200 hover:-translate-y-0.5">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          Back to Listing
+        </a>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== SCROLL REVEAL =====
+  const scrollElements = document.querySelectorAll(".scroll-reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  scrollElements.forEach((el) => observer.observe(el));
+</script>

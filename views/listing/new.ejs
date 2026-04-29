@@ -1,206 +1,328 @@
 <% layout("/layouts/boilerplate") %>
 
-<div class="min-h-[80vh] flex items-start justify-center px-4 py-10 relative overflow-hidden">
+<div
+  class="min-h-[80vh] flex items-start justify-center px-4 py-10 relative overflow-hidden"
+>
+  <!-- Background blobs -->
+  <div
+    class="absolute top-10 left-1/4 w-72 h-72 bg-[var(--accent)] opacity-[0.04] rounded-full blur-3xl pointer-events-none"
+  ></div>
+  <div
+    class="absolute bottom-10 right-1/4 w-80 h-80 bg-[var(--accent)] opacity-[0.03] rounded-full blur-3xl pointer-events-none"
+  ></div>
 
-    <!-- Background blobs -->
-    <div class="absolute top-10 left-1/4 w-72 h-72 bg-[var(--accent)] opacity-[0.04] rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-[var(--accent)] opacity-[0.03] rounded-full blur-3xl pointer-events-none"></div>
+  <div class="w-full max-w-2xl fade-up">
+    <!-- Card -->
+    <div
+      class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 shadow-2xl auth-card"
+    >
+      <!-- Header -->
+      <div class="mb-8">
+        <div
+          class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4 pulse-ring"
+        >
+          <i class="fa-solid fa-plus text-[var(--accent)] text-lg"></i>
+        </div>
+        <h2
+          class="text-2xl font-bold text-[var(--text-primary)] tracking-tight"
+        >
+          Create a Listing
+        </h2>
+        <p class="text-sm text-[var(--text-muted)] mt-1">
+          Fill in the details to list your property on Wanderlust
+        </p>
+      </div>
 
-    <div class="w-full max-w-2xl fade-up">
+      <!-- Form -->
+      <form
+        action="/listings"
+        method="post"
+        novalidate
+        class="needs-validation flex flex-col gap-6"
+        enctype="multipart/form-data"
+      >
+        <!-- Inside the form -->
+        <label for="category">Category:</label>
+        <select name="category" id="category" required>
+          <option value="" style="color: black">Select a category</option>
+          <option value="Trending" style="color: black">Trending</option>
+          <option value="Swimming Pool" style="color: black">
+            Swimming Pool
+          </option>
+          <option value="Mountain" style="color: black">Mountain</option>
+          <option value="Arctic" style="color: black">Arctic</option>
+          <option value="Beach" style="color: black">Beach</option>
 
-        <!-- Card -->
-        <div class="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-8 shadow-2xl auth-card">
+          <option value="Camping" style="color: black">Camping</option>
+          <option value="Adventure" style="color: black">Adventure</option>
+        </select>
 
-            <!-- Header -->
-            <div class="mb-8">
-                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-light)] mb-4 pulse-ring">
-                    <i class="fa-solid fa-plus text-[var(--accent)] text-lg"></i>
-                </div>
-                <h2 class="text-2xl font-bold text-[var(--text-primary)] tracking-tight">Create a Listing</h2>
-                <p class="text-sm text-[var(--text-muted)] mt-1">Fill in the details to list your property on Wanderlust</p>
-            </div>
-
-            <!-- Form -->
-            <form
-                    action="/listings"
-                    method="post"
-                    novalidate
-                    class="needs-validation flex flex-col gap-6"
-                    enctype="multipart/form-data"
-            >
-
-                <!-- Title -->
-                <div class="flex flex-col gap-1.5 input-group">
-                    <label class="text-sm font-medium text-[var(--text-secondary)]">Title</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-heading absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"></i>
-                        <input
-                                type="text"
-                                name="title"
-                                placeholder="e.g. Cozy mountain cabin"
-                                required
-                                class="auth-input"
-                        />
-                    </div>
-                    <span class="text-xs text-red-400 hidden">Please enter a title</span>
-                </div>
-
-                <!-- Description -->
-                <div class="flex flex-col gap-1.5 input-group">
-                    <label class="text-sm font-medium text-[var(--text-secondary)]">Description</label>
-                    <textarea
-                            name="description"
-                            placeholder="Describe your place — amenities, vibe, nearby attractions..."
-                            required
-                            rows="4"
-                            class="auth-input resize-none"
-                    ></textarea>
-                    <span class="text-xs text-red-400 hidden">Please enter a description</span>
-                </div>
-
-                <!-- Image Upload -->
-                <div class="flex flex-col gap-1.5">
-                    <label class="text-sm font-medium text-[var(--text-secondary)]">Property Image</label>
-                    <label for="image" class="upload-box" id="upload-label">
-                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-[var(--accent)] upload-icon"></i>
-                        <span class="text-sm text-[var(--text-secondary)]">Click to upload an image</span>
-                        <span class="text-xs text-[var(--text-muted)]" id="file-name">JPG, PNG, WEBP supported</span>
-                        <input
-                                type="file"
-                                name="image"
-                                id="image"
-                                accept="image/*"
-                                required
-                                class="hidden"
-                        />
-                    </label>
-
-                    <!-- Image preview -->
-                    <div id="image-preview-wrapper" class="hidden mt-2">
-                        <img
-                                id="image-preview"
-                                src=""
-                                alt="Preview"
-                                class="w-full h-48 object-cover rounded-xl border border-[var(--border)] opacity-90"
-                        />
-                    </div>
-                </div>
-
-                <!-- Price & Country -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                    <!-- Price -->
-                    <div class="flex flex-col gap-1.5 input-group">
-                        <label class="text-sm font-medium text-[var(--text-secondary)]">Price per Night</label>
-                        <div class="relative">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm font-medium input-icon">&#8377;</span>
-                            <input
-                                    type="number"
-                                    name="price"
-                                    placeholder="0"
-                                    required
-                                    class="auth-input pl-7"
-                            />
-                        </div>
-                        <span class="text-xs text-red-400 hidden">Please enter a valid price</span>
-                    </div>
-
-                    <!-- Country -->
-                    <div class="flex flex-col gap-1.5 input-group">
-                        <label class="text-sm font-medium text-[var(--text-secondary)]">Country</label>
-                        <div class="relative">
-                            <i class="fa-solid fa-earth-asia absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"></i>
-                            <input
-                                    type="text"
-                                    name="country"
-                                    placeholder="e.g. India"
-                                    required
-                                    class="auth-input"
-                            />
-                        </div>
-                        <span class="text-xs text-red-400 hidden">Please enter a country</span>
-                    </div>
-
-                </div>
-
-                <!-- Location -->
-                <div class="flex flex-col gap-1.5 input-group">
-                    <label class="text-sm font-medium text-[var(--text-secondary)]">Location</label>
-                    <div class="relative">
-                        <i class="fa-solid fa-location-dot absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"></i>
-                        <input
-                                type="text"
-                                name="location"
-                                placeholder="e.g. Manali, Himachal Pradesh"
-                                required
-                                class="auth-input"
-                        />
-                    </div>
-                    <span class="text-xs text-red-400 hidden">Please enter a location</span>
-                </div>
-
-                <!-- Submit -->
-                <div class="flex items-center gap-4 pt-2">
-                    <button type="submit" class="auth-btn">
-                        <i class="fa-solid fa-paper-plane text-xs"></i>
-                        Create Listing
-                    </button>
-                    <a href="/listings" class="text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] transition">
-                        Cancel
-                    </a>
-                </div>
-
-            </form>
+        <!-- Title -->
+        <div class="flex flex-col gap-1.5 input-group">
+          <label class="text-sm font-medium text-[var(--text-secondary)]"
+            >Title</label
+          >
+          <div class="relative">
+            <i
+              class="fa-solid fa-heading absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"
+            ></i>
+            <input
+              type="text"
+              name="title"
+              placeholder="e.g. Cozy mountain cabin"
+              required
+              class="auth-input"
+            />
+          </div>
+          <span class="text-xs text-red-400 hidden">Please enter a title</span>
         </div>
 
-        <!-- Bottom hint -->
-        <p class="text-center text-xs text-[var(--text-muted)] mt-4 opacity-60">
-            Your listing will be visible to thousands of travelers on <span class="text-[var(--accent)]">Wanderlust</span>
-        </p>
+        <!-- Description -->
+        <div class="flex flex-col gap-1.5 input-group">
+          <label class="text-sm font-medium text-[var(--text-secondary)]"
+            >Description</label
+          >
+          <textarea
+            name="description"
+            placeholder="Describe your place — amenities, vibe, nearby attractions..."
+            required
+            rows="4"
+            class="auth-input resize-none"
+          ></textarea>
+          <span class="text-xs text-red-400 hidden"
+            >Please enter a description</span
+          >
+        </div>
 
+        <!-- Image Upload -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-medium text-[var(--text-secondary)]"
+            >Property Image</label
+          >
+          <label for="image" class="upload-box" id="upload-label">
+            <i
+              class="fa-solid fa-cloud-arrow-up text-2xl text-[var(--accent)] upload-icon"
+            ></i>
+            <span class="text-sm text-[var(--text-secondary)]"
+              >Click to upload an image</span
+            >
+            <span class="text-xs text-[var(--text-muted)]" id="file-name"
+              >JPG, PNG, WEBP supported</span
+            >
+            <input
+              type="file"
+              name="image"
+              id="image"
+              accept="image/*"
+              required
+              class="hidden"
+            />
+          </label>
+
+          <!-- Image preview -->
+          <div id="image-preview-wrapper" class="hidden mt-2">
+            <img
+              id="image-preview"
+              src=""
+              alt="Preview"
+              class="w-full h-48 object-cover rounded-xl border border-[var(--border)] opacity-90"
+            />
+          </div>
+        </div>
+
+        <!-- Price & Country -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Price -->
+          <div class="flex flex-col gap-1.5 input-group">
+            <label class="text-sm font-medium text-[var(--text-secondary)]"
+              >Price per Night</label
+            >
+            <div class="relative">
+              <span
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm font-medium input-icon"
+                >&#8377;</span
+              >
+              <input
+                type="number"
+                name="price"
+                placeholder="0"
+                required
+                class="auth-input pl-7"
+              />
+            </div>
+            <span class="text-xs text-red-400 hidden"
+              >Please enter a valid price</span
+            >
+          </div>
+
+          <!-- Country -->
+          <div class="flex flex-col gap-1.5 input-group">
+            <label class="text-sm font-medium text-[var(--text-secondary)]"
+              >Country</label
+            >
+            <div class="relative">
+              <i
+                class="fa-solid fa-earth-asia absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"
+              ></i>
+              <input
+                type="text"
+                name="country"
+                placeholder="e.g. India"
+                required
+                class="auth-input"
+              />
+            </div>
+            <span class="text-xs text-red-400 hidden"
+              >Please enter a country</span
+            >
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="flex flex-col gap-1.5 input-group">
+          <label class="text-sm font-medium text-[var(--text-secondary)]"
+            >Location</label
+          >
+          <div class="relative">
+            <i
+              class="fa-solid fa-location-dot absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"
+            ></i>
+            <input
+              type="text"
+              name="location"
+              placeholder="e.g. Manali, Himachal Pradesh"
+              required
+              class="auth-input"
+            />
+          </div>
+          <span class="text-xs text-red-400 hidden"
+            >Please enter a location</span
+          >
+        </div>
+
+        <button
+          style="
+            background-color: rgb(36, 35, 35);
+            width: 200px;
+            padding: 3px 5px;
+            border-radius: 7px;
+            color: rgb(107, 104, 104);
+          "
+        >
+          <i class="fa-solid fa-map-pin"></i>&nbsp;&nbsp;&nbsp;
+          <a href="http://localhost:7070/geocoding" style="font-size: 15px">
+            Get Co-ordinates
+          </a>
+        </button>
+
+        <!-- Latitude -->
+        <div class="input-group">
+          <label class="text-sm font-medium text-[var(--text-secondary)]"
+            >Latitude</label
+          >
+          <div class="relative">
+            <i
+              class="fa-solid fa-map-pin absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"
+            ></i>
+            <input
+              type="number"
+              name="latitude"
+              step="0.0001"
+              placeholder="e.g., 28.6139"
+              class="auth-input"
+            />
+          </div>
+          <span class="text-xs text-red-400 hidden"
+            >Please enter a valid latitude</span
+          >
+        </div>
+
+        <!-- Longitude -->
+        <div class="input-group">
+          <label class="text-sm font-medium text-[var(--text-secondary)]"
+            >Longitude</label
+          >
+          <div class="relative">
+            <i
+              class="fa-solid fa-map-pin absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] text-sm input-icon"
+            ></i>
+            <input
+              type="number"
+              name="longitude"
+              step="0.0001"
+              placeholder="e.g., 77.2090"
+              class="auth-input"
+            />
+          </div>
+          <span class="text-xs text-red-400 hidden"
+            >Please enter a valid longitude</span
+          >
+        </div>
+
+        <!-- Submit -->
+        <div class="flex items-center gap-4 pt-2">
+          <button type="submit" class="auth-btn">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+            Create Listing
+          </button>
+          <a
+            href="/listings"
+            class="text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] transition"
+          >
+            Cancel
+          </a>
+        </div>
+      </form>
     </div>
+
+    <!-- Bottom hint -->
+    <p class="text-center text-xs text-[var(--text-muted)] mt-4 opacity-60">
+      Your listing will be visible to thousands of travelers on
+      <span class="text-[var(--accent)]">Wanderlust</span>
+    </p>
+  </div>
 </div>
 
 <script>
-    // ===== IMAGE UPLOAD PREVIEW =====
-    const imageInput = document.getElementById("image");
-    const fileName = document.getElementById("file-name");
-    const previewWrapper = document.getElementById("image-preview-wrapper");
-    const previewImg = document.getElementById("image-preview");
-    const uploadIcon = document.querySelector(".upload-icon");
+  // ===== IMAGE UPLOAD PREVIEW =====
+  const imageInput = document.getElementById("image");
+  const fileName = document.getElementById("file-name");
+  const previewWrapper = document.getElementById("image-preview-wrapper");
+  const previewImg = document.getElementById("image-preview");
+  const uploadIcon = document.querySelector(".upload-icon");
 
-    imageInput.addEventListener("change", () => {
-        if (imageInput.files.length > 0) {
-            const file = imageInput.files[0];
-            fileName.textContent = file.name;
-            fileName.style.color = "var(--accent)";
+  imageInput.addEventListener("change", () => {
+    if (imageInput.files.length > 0) {
+      const file = imageInput.files[0];
+      fileName.textContent = file.name;
+      fileName.style.color = "var(--accent)";
 
-            // Show image preview
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                previewImg.src = e.target.result;
-                previewWrapper.classList.remove("hidden");
-                previewWrapper.style.animation = "fadeUp 0.4s ease forwards";
-            };
-            reader.readAsDataURL(file);
+      // Show image preview
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        previewImg.src = e.target.result;
+        previewWrapper.classList.remove("hidden");
+        previewWrapper.style.animation = "fadeUp 0.4s ease forwards";
+      };
+      reader.readAsDataURL(file);
 
-            // Animate upload icon
-            uploadIcon.style.transform = "scale(1.2)";
-            uploadIcon.style.transition = "transform 0.2s ease";
-            setTimeout(() => uploadIcon.style.transform = "scale(1)", 200);
-        }
+      // Animate upload icon
+      uploadIcon.style.transform = "scale(1.2)";
+      uploadIcon.style.transition = "transform 0.2s ease";
+      setTimeout(() => (uploadIcon.style.transform = "scale(1)"), 200);
+    }
+  });
+
+  // ===== ICON COLOR ON FOCUS =====
+  document.querySelectorAll(".input-group").forEach((group) => {
+    const input = group.querySelector("input, textarea");
+    const icon = group.querySelector(".input-icon");
+    if (!input || !icon) return;
+    input.addEventListener("focus", () => {
+      icon.style.color = "var(--accent)";
     });
-
-    // ===== ICON COLOR ON FOCUS =====
-    document.querySelectorAll(".input-group").forEach((group) => {
-        const input = group.querySelector("input, textarea");
-        const icon = group.querySelector(".input-icon");
-        if (!input || !icon) return;
-        input.addEventListener("focus", () => {
-            icon.style.color = "var(--accent)";
-        });
-        input.addEventListener("blur", () => {
-            icon.style.color = "";
-        });
+    input.addEventListener("blur", () => {
+      icon.style.color = "";
     });
+  });
 </script>

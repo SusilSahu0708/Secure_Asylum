@@ -26,6 +26,7 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
 const contactRoute = require("./routes/contact.js");
+const bookingRoute = require("./routes/booking.js");
 
 app.engine("ejs", ejsMate);
 
@@ -93,15 +94,22 @@ app.use((req, res, next) => {
 // });
 
 app.get("/", (req, res) => {
-    res.render("./listing/home.ejs");
-})
+  res.render("./listing/home.ejs");
+});
 app.use("/listings", listingRoute);
 app.use("/listings/:id/review", reviewRoute);
 app.use("/", userRoute);
 app.use("/", contactRoute);
+app.use("/bookings", bookingRoute);
 
-app.get("/about", (req, res) => {          // ← correct path
-    res.render("./listing/about.ejs");
+app.get("/about", (req, res) => {
+  // ← correct path
+  res.render("./listing/about.ejs");
+});
+
+// ! Geo-Coding route.
+app.get("/geocoding", (req, res) => {
+  res.render("./listing/geoCoding.ejs");
 });
 
 // ! ERROR HANDLING...

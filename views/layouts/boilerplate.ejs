@@ -1,68 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AIR_BNB</title>
+    <title>WANDERLUST</title>
 
     <!-- Tailwind compiled CSS -->
     <link rel="stylesheet" href="/css/style.css" />
 
     <!-- Font Awesome -->
     <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-            crossorigin="anonymous"
-            referrerpolicy="no-referrer"
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
     />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-            rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
     />
 
     <!-- Leaflet -->
     <link
-            rel="stylesheet"
-            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-            integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-            crossorigin=""
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
     />
     <script
-            src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-            crossorigin=""
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
     ></script>
-</head>
-<body>
+  </head>
+  <body>
+    <%- include("../includes/navbar.ejs") %>
 
-<%- include("../includes/navbar.ejs") %>
+    <div class="container">
+      <%- include("../includes/flash.ejs") %> <%- body %>
+    </div>
 
-<div class="container">
-    <%- include("../includes/flash.ejs") %>
-    <%- body %>
-</div>
+    <%- include("../includes/footer.ejs") %>
 
-<%- include("../includes/footer.ejs") %>
+    <script src="/js/script.js"></script>
 
-<script src="/js/script.js"></script>
-<script>
-    let map = L.map("map").setView([28.61, 77.21], 10);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map);
-</script>
+    <script>
+      const mapElement = document.getElementById("map");
+      // Only initialize map if it exists (it will be in view.ejs)
+      if (!mapElement) {
+        // This prevents errors on pages without a map
+        console.log("No map element found on this page");
+      }
+    </script>
 
-<script>
-    const toggle = document.getElementById("nav-toggle");
-    const menu = document.getElementById("nav-menu");
-    toggle.addEventListener("click", () => {
+    <script>
+      const toggle = document.getElementById("nav-toggle");
+      const menu = document.getElementById("nav-menu");
+      toggle.addEventListener("click", () => {
         menu.classList.toggle("hidden");
-    });
-</script>
-</body>
+      });
+    </script>
+
+    
+  </body>
 </html>
