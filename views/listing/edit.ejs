@@ -41,6 +41,27 @@
         enctype="multipart/form-data"
         novalidate
       >
+      <!-- Category -->
+        <div class="flex flex-col gap-1.5 input-group">
+          <label class="text-sm font-medium text-[var(--text-secondary)]"
+            >Category</label
+          >
+          <select name="category" id="category" required class="auth-input">
+            <option value="" style="color: grey">Select a category</option>
+            <option value="Trending" style="color: grey" <%= data.category === 'Trending' ? 'selected' : '' %>>Trending</option>
+            <option value="Monuments" style="color: grey" <%= data.category === 'Monuments' ? 'selected' : '' %>>Monuments</option>
+            <option value="Swimming Pool" style="color: grey" <%= data.category === 'Swimming Pool' ? 'selected' : '' %>>Swimming Pool</option>
+            <option value="Mountain" style="color: grey" <%= data.category === 'Mountain' ? 'selected' : '' %>>Mountain</option>
+            <option value="Arctic" style="color: grey" <%= data.category === 'Arctic' ? 'selected' : '' %>>Arctic</option>
+            <option value="Beach" style="color: grey" <%= data.category === 'Beach' ? 'selected' : '' %>>Beach</option>
+            <option value="Camping" style="color: grey" <%= data.category === 'Camping' ? 'selected' : '' %>>Camping</option>
+            <option value="Adventure" style="color: grey" <%= data.category === 'Adventure' ? 'selected' : '' %>>Adventure</option>
+          </select>
+          <span class="text-xs text-red-400 hidden"
+            >Please select a category</span
+          >
+        </div>
+
         <!-- Title -->
         <div class="flex flex-col gap-1.5 input-group">
           <label class="text-sm font-medium text-[var(--text-secondary)]"
@@ -80,6 +101,8 @@
             >Please enter a description</span
           >
         </div>
+
+        
 
         <!-- Previous Image -->
         <div class="flex flex-col gap-2">
@@ -224,6 +247,21 @@
             >Please enter a location</span
           >
         </div>
+
+        <button
+          style="
+            background-color: rgb(36, 35, 35);
+            width: 200px;
+            padding: 3px 5px;
+            border-radius: 7px;
+            color: rgb(107, 104, 104);
+          "
+        >
+          <i class="fa-solid fa-map-pin"></i>&nbsp;&nbsp;&nbsp;
+          <a href="http://localhost:7070/geocoding" style="font-size: 15px">
+            Get Co-ordinates
+          </a>
+        </button>
 
         <!-- Latitude -->
         <div class="input-group">

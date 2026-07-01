@@ -1,6 +1,6 @@
 const Listing = require("../models/listing.js");
 const Booking = require("../models/booking.js");
-const Review  = require("../models/review.js");
+const Review = require("../models/review.js");
 const mongoose = require("mongoose");
 const ExpressError = require("../utils/ExpressError.js");
 
@@ -98,8 +98,16 @@ module.exports.editList = async (req, res) => {
 module.exports.updateList = async (req, res) => {
   let { id } = req.params;
 
-  let { title, description, price, location, country, latitude, longitude } =
-    req.body;
+  let {
+    title,
+    description,
+    price,
+    location,
+    country,
+    latitude,
+    longitude,
+    category,
+  } = req.body;
 
   if (typeof req.file !== "undefined") {
     let url = req.file.path;
@@ -113,6 +121,7 @@ module.exports.updateList = async (req, res) => {
       country: country,
       latitude: parseFloat(latitude) || 28.61,
       longitude: parseFloat(longitude) || 77.21,
+      category: category,
     });
   } else {
     await Listing.findByIdAndUpdate(id, {
@@ -123,6 +132,7 @@ module.exports.updateList = async (req, res) => {
       country: country,
       latitude: parseFloat(latitude) || 28.61,
       longitude: parseFloat(longitude) || 77.21,
+      category: category,
     });
   }
 
