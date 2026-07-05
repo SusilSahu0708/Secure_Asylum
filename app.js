@@ -124,7 +124,7 @@ app.get("/about", (req, res) => {
 });
 
 // ! Geo-Coding route.
-app.get("/geocoding", (req, res) => {
+app.get("/geoCoding", (req, res) => {
   res.render("./listing/geoCoding.ejs");
 });
 
